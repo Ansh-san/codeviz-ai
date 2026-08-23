@@ -15,6 +15,7 @@
  */
 
 import type { ParseResult, GraphNode, GraphEdge } from '../types';
+import { computeLoopNestingDepth } from './loopNestingDepth';
 
 // tree-sitter types are not perfectly typed; use loose anys for the AST nodes.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -268,6 +269,12 @@ export function parseJava(code: string): ParseResult {
 
     const methodCode = nodeText(methodNode, code).slice(0, 3000);
 
+    // Find the method body block for loop-nesting computation
+    const methodBodyNode = methodNode.namedChildren.find(
+      (c: TSNode) => c.type === 'block'
+    );
+    const loopNestingDepth = computeLoopNestingDepth(methodBodyNode);
+
     nodes.push({
       id: nodeId,
       type: 'functionNode',
@@ -279,7 +286,8 @@ export function parseJava(code: string): ParseResult {
         containingClass: containingClass || null,
         lineNumber: startLine(methodNode),
         code: methodCode,
-        language: 'java'
+        language: 'java',
+        loopNestingDepth,
       },
       position: { x: 0, y: 0 }
     });

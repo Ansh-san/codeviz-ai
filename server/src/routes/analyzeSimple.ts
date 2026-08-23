@@ -1,5 +1,7 @@
 import express, { Request, Response } from 'express';
 import { GoogleGenAI } from '@google/genai';
+import { parsePython } from '../parsers/pythonParser';
+import { parseJava } from '../parsers/javaParser';
 
 const router = express.Router();
 
@@ -47,6 +49,8 @@ export interface FunctionAnalysis {
   };
   explanation: string;
   exampleTrace?: TraceStep[];
+  /** AST-computed maximum loop nesting depth (0 = no loops). Added server-side, never from Gemini. */
+  loopNestingDepth?: number;
 }
 
 export interface SimpleAnalysisResult {
@@ -183,6 +187,43 @@ function buildMockResult(code: string): SimpleAnalysisResult {
   };
 }
 
+// ── AST enrichment ───────────────────────────────────────────────────────────
+
+/**
+ * Runs the appropriate tree-sitter parser on `code` and merges
+ * `loopNestingDepth` (from the AST) into each FunctionAnalysis by
+ * matching on function name. This is a best-effort enrichment:
+ * any parse error is swallowed so the route still returns the
+ * Gemini result even if tree-sitter is unavailable.
+ */
+function enrichWithAstData(
+  result: SimpleAnalysisResult,
+  code: string,
+  language: string
+): void {
+  try {
+    const parseResult = language === 'java' ? parseJava(code) : parsePython(code);
+    // Build a name → loopNestingDepth map from the AST nodes
+    const depthByName = new Map<string, number>();
+    for (const node of parseResult.nodes) {
+      if (node.type === 'functionNode' && node.data.nodeType !== 'import') {
+        const nd = node.data as { label?: string; loopNestingDepth?: number };
+        if (nd.label && typeof nd.loopNestingDepth === 'number') {
+          depthByName.set(nd.label, nd.loopNestingDepth);
+        }
+      }
+    }
+    // Merge into Gemini results by matching function name
+    for (const fn of result.functions) {
+      const depth = depthByName.get(fn.name);
+      fn.loopNestingDepth = typeof depth === 'number' ? depth : 0;
+    }
+  } catch (err) {
+    console.warn('[AnalyzeSimple] AST enrichment skipped:', (err as Error).message);
+    // Leave loopNestingDepth unset — client treats missing as 0
+  }
+}
+
 // ── Route handler ────────────────────────────────────────────────────────────
 
 router.post('/', async (req: Request<object, object, SimpleAnalyzeRequestBody>, res: Response) => {
@@ -245,9 +286,12 @@ router.post('/', async (req: Request<object, object, SimpleAnalyzeRequestBody>, 
 
     // If Gemini returned nothing usable, fall back to mock rather than empty UI
     if (result.functions.length === 0) {
-      return res.json({ success: true, mock: true, result: buildMockResult(code), modelUsed });
+      const mockResult = buildMockResult(code);
+      enrichWithAstData(mockResult, code, language);
+      return res.json({ success: true, mock: true, result: mockResult, modelUsed });
     }
 
+    enrichWithAstData(result, code, language);
     return res.json({ success: true, result, modelUsed });
   } catch (err) {
     const error = err as Error;
@@ -256,7 +300,7 @@ router.post('/', async (req: Request<object, object, SimpleAnalyzeRequestBody>, 
     return res.status(200).json({
       success: true,
       mock: true,
-      result: buildMockResult(code ?? ''),
+      result: (() => { const r = buildMockResult(code ?? ''); enrichWithAstData(r, code ?? '', language ?? 'python'); return r; })(),
       warning: 'Gemini API error — showing mock result: ' + error.message,
     });
   }

@@ -2103,6 +2103,52 @@ body {
   margin-bottom: 14px;
 }
 
+/* ── Complexity Skyline ──────────────────────────────────────────────────── */
+
+.sm-skyline {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(6, 182, 212, 0.04);
+  border: 1px solid rgba(6, 182, 212, 0.12);
+  width: fit-content;
+}
+
+.sm-skyline__tower {
+  /* SVG dimensions are set inline; no extra CSS needed */
+  display: block;
+  flex-shrink: 0;
+}
+
+.sm-skyline__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: flex-end;
+  padding-bottom: 2px;
+}
+
+.sm-skyline__caption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.sm-skyline__rec-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: rgba(251, 146, 60, 0.75);
+  letter-spacing: 0.04em;
+}
+
+
 /* ── Recursion trace ─────────────────────────────────────────────────────── */
 
 .sm-trace {

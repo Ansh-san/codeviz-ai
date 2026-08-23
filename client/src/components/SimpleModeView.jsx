@@ -19,6 +19,121 @@ const PATTERN_COLORS = {
   'Unclassified':    'pattern--muted',
 };
 
+// ── Complexity Skyline mini-visualization ───────────────────────────────────
+//
+// Renders a small stacked-block tower: one block per loop-nesting level,
+// plus a distinct amber block on top for recursive functions.
+// Inspired by CodeCity: building height ≈ structural complexity at a glance.
+//
+// The tower is purely visual — the Gemini-based O(n²) text badge is kept
+// alongside it since static nesting depth ≠ exact Big-O in all cases.
+
+const BLOCK_W       = 30;   // px — block width
+const BLOCK_H       = 10;   // px — block height
+const BLOCK_GAP     = 3;    // px — gap between blocks
+const BLOCK_RADIUS  = 3;    // px — corner radius
+const MAX_BLOCKS    = 6;    // hard cap so extreme depth stays readable
+
+// Colour stops for loop-depth blocks: deeper = warmer / more intense
+const DEPTH_COLORS = [
+  { fill: 'rgba(6,182,212,0.55)',  stroke: 'rgba(6,182,212,0.9)'  }, // depth 1 — cyan
+  { fill: 'rgba(99,102,241,0.55)', stroke: 'rgba(99,102,241,0.9)' }, // depth 2 — indigo
+  { fill: 'rgba(139,92,246,0.55)', stroke: 'rgba(139,92,246,0.9)' }, // depth 3 — violet
+  { fill: 'rgba(217,70,239,0.55)', stroke: 'rgba(217,70,239,0.9)' }, // depth 4 — fuchsia
+  { fill: 'rgba(244,63,94,0.55)',  stroke: 'rgba(244,63,94,0.9)'  }, // depth 5 — rose
+  { fill: 'rgba(251,146,60,0.55)', stroke: 'rgba(251,146,60,0.9)' }, // depth 6+— amber
+];
+
+// Recursive block sits above the loop tower in a distinct amber style
+const RECURSIVE_COLOR = { fill: 'rgba(251,146,60,0.35)', stroke: 'rgba(251,146,60,0.85)' };
+
+function ComplexitySkyline({ loopNestingDepth = 0, isRecursive = false }) {
+  const loopBlocks = Math.min(loopNestingDepth, MAX_BLOCKS);
+  const totalBlocks = loopBlocks + (isRecursive ? 1 : 0);
+
+  if (totalBlocks === 0) return null;
+
+  // SVG is drawn bottom-to-top: block 0 is at the base (highest y), top block at y=0
+  const svgH = totalBlocks * (BLOCK_H + BLOCK_GAP) + 4; // +4 top padding
+  const svgW = BLOCK_W + 4;                              // +4 side padding
+
+  // Build rects bottom-to-top
+  const rects = [];
+
+  // Loop-depth blocks (index 0 = bottom-most = depth 1)
+  for (let i = 0; i < loopBlocks; i++) {
+    const blockIndex = loopBlocks - 1 - i; // 0 = bottom
+    const y = svgH - (i + 1) * (BLOCK_H + BLOCK_GAP) + (isRecursive ? 0 : 0);
+    const color = DEPTH_COLORS[blockIndex] ?? DEPTH_COLORS[DEPTH_COLORS.length - 1];
+    rects.push(
+      <rect
+        key={`loop-${i}`}
+        x={2}
+        y={y}
+        width={BLOCK_W}
+        height={BLOCK_H}
+        rx={BLOCK_RADIUS}
+        fill={color.fill}
+        stroke={color.stroke}
+        strokeWidth={0.8}
+      />
+    );
+  }
+
+  // Recursive block on top
+  if (isRecursive) {
+    const recY = svgH - (totalBlocks) * (BLOCK_H + BLOCK_GAP);
+    rects.push(
+      <g key="recursive">
+        <rect
+          x={2}
+          y={recY}
+          width={BLOCK_W}
+          height={BLOCK_H}
+          rx={BLOCK_RADIUS}
+          fill={RECURSIVE_COLOR.fill}
+          stroke={RECURSIVE_COLOR.stroke}
+          strokeWidth={0.8}
+          strokeDasharray="3 2"
+        />
+        {/* ↺ glyph centred in the recursive block */}
+        <text
+          x={2 + BLOCK_W / 2}
+          y={recY + BLOCK_H / 2 + 3.5}
+          textAnchor="middle"
+          fontSize={7}
+          fill="#fdba74"
+          fontFamily="monospace"
+        >
+          ↺
+        </text>
+      </g>
+    );
+  }
+
+  const depthLabel = loopNestingDepth === 0 ? 'recursive' : `nesting: ${loopNestingDepth}`;
+
+  return (
+    <div className="sm-skyline" aria-label={`Complexity skyline — ${depthLabel}`}>
+      <svg
+        className="sm-skyline__tower"
+        width={svgW}
+        height={svgH}
+        viewBox={`0 0 ${svgW} ${svgH}`}
+        aria-hidden="true"
+      >
+        {rects}
+      </svg>
+      <div className="sm-skyline__meta">
+        <span className="sm-skyline__caption">{depthLabel}</span>
+        {isRecursive && loopNestingDepth === 0 && (
+          <span className="sm-skyline__rec-label">recursive</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // ── Recursion Trace mini-diagram ─────────────────────────────────────────────
 function RecursionTrace({ trace }) {
   if (!trace || trace.length === 0) return null;
@@ -105,6 +220,12 @@ function FunctionCard({ fn, isMain }) {
           </span>
         )}
       </div>
+
+      {/* Complexity Skyline — nesting depth tower */}
+      <ComplexitySkyline
+        loopNestingDepth={fn.loopNestingDepth ?? 0}
+        isRecursive={fn.isRecursive ?? false}
+      />
 
       {/* Plain-English explanation — visible without clicking */}
       {fn.explanation && (

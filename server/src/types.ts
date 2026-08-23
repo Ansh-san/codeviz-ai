@@ -45,6 +45,12 @@ export interface FunctionNodeData extends BaseNodeData {
   /** Set when this function is nested inside another function (not a class method). */
   containingParent?: string | null;
   isRecursive?: boolean;
+  /**
+   * Maximum loop-nesting depth computed statically from the AST.
+   * 0 = no loops, 1 = single loop (roughly O(n)), 2 = nested loop, etc.
+   * Set by pythonParser / javaParser; absent on import nodes.
+   */
+  loopNestingDepth?: number;
 }
 
 export type NodeData = ClassNodeData | FunctionNodeData;

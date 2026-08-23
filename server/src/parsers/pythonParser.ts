@@ -14,6 +14,7 @@
  */
 
 import type { ParseResult, GraphNode, GraphEdge } from '../types';
+import { computeLoopNestingDepth } from './loopNestingDepth';
 
 // tree-sitter types are not perfectly typed; use loose anys for the AST nodes.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -301,6 +302,8 @@ export function parsePython(code: string): ParseResult {
     const fnCode = nodeText(fnNode, code).slice(0, 3000);
     const nodeType = containingClass ? 'method' : 'function';
 
+    const loopNestingDepth = computeLoopNestingDepth(bodyNode);
+
     nodes.push({
       id: nodeId,
       type: 'functionNode',
@@ -316,7 +319,8 @@ export function parsePython(code: string): ParseResult {
         docstring,
         lineNumber: startLine(fnNode),
         code: fnCode,
-        language: 'python'
+        language: 'python',
+        loopNestingDepth,
       },
       position: { x: 0, y: 0 }
     });
