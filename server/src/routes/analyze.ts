@@ -4,14 +4,10 @@ import { GoogleGenAI } from '@google/genai';
 const router = express.Router();
 
 // ── Model Selection ────────────────────────────────────────────────────────────
-// Primary:  gemini-3.6-flash — current GA model as of mid-2026; cheaper and more
-//           token-efficient than 3.5-flash. Overridable via GEMINI_MODEL env var.
-// Fallback: gemini-3.5-flash — the previously deployed model, still valid, used
-//           automatically if the primary call returns a non-200 error (e.g. quota
-//           exhaustion or regional unavailability).
-//
-// ⚠️  DO NOT use gemini-2.0-flash — it was shut down on June 1, 2026 and any
-//     call to it returns HTTP 404 from the Gemini API.
+// Working models confirmed Aug 2026 (via models.list() API):
+//   ✅ gemini-3.6-flash   — fast, cheap, current
+//   ✅ gemini-3.5-flash   — fallback
+//   ❌ gemini-2.5-flash, gemini-2.0-flash, gemini-1.5-* — all 404
 const GEMINI_MODEL         = process.env.GEMINI_MODEL  || 'gemini-3.6-flash';
 const GEMINI_FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash';
 

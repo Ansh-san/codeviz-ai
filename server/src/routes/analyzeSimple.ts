@@ -5,9 +5,10 @@ import { parseJava } from '../parsers/javaParser';
 
 const router = express.Router();
 
-// ── Model Selection ─────────────────────────────────────────────────────────
-// Mirrors the same primary/fallback strategy as analyze.ts.
-// ⚠️  Do NOT use gemini-2.0-flash — shut down June 1, 2026 (HTTP 404).
+// Working models confirmed Aug 2026 (via models.list() API):
+//   ✅ gemini-3.6-flash   — fast, cheap, current
+//   ✅ gemini-3.5-flash   — fallback
+//   ❌ gemini-2.5-flash, gemini-2.0-flash, gemini-1.5-* — all 404
 const GEMINI_MODEL         = process.env.GEMINI_MODEL         || 'gemini-3.6-flash';
 const GEMINI_FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash';
 
@@ -227,8 +228,9 @@ function enrichWithAstData(
 // ── Route handler ────────────────────────────────────────────────────────────
 
 router.post('/', async (req: Request<object, object, SimpleAnalyzeRequestBody>, res: Response) => {
+  // Hoist language so both the try block and the catch handler can reference it
+  const { code, language = 'python' } = req.body as SimpleAnalyzeRequestBody;
   try {
-    const { code, language = 'python' } = req.body;
 
     if (!code || typeof code !== 'string' || code.trim().length === 0) {
       return res.status(400).json({ error: 'Missing or invalid "code" field' });
@@ -249,12 +251,17 @@ router.post('/', async (req: Request<object, object, SimpleAnalyzeRequestBody>, 
     const ai     = new GoogleGenAI({ apiKey });
     const prompt = buildSimplePrompt(code, language);
 
-    // ── Try primary model; fall back on error ──────────────────────────────
+    // ── Helper: call a model and return the raw text ─────────────────────
+    const callModel = async (model: string, contents: string): Promise<string> => {
+      const r = await ai.models.generateContent({ model, contents });
+      return r.text ?? '';
+    };
+
+    // ── Try primary → fallback → retry-with-json-reminder ─────────────────
     let text = '';
     let modelUsed = GEMINI_MODEL;
     try {
-      const result = await ai.models.generateContent({ model: GEMINI_MODEL, contents: prompt });
-      text = result.text ?? '';
+      text = await callModel(GEMINI_MODEL, prompt);
     } catch (primaryErr) {
       const primaryError = primaryErr as Error;
       console.warn(
@@ -262,30 +269,49 @@ router.post('/', async (req: Request<object, object, SimpleAnalyzeRequestBody>, 
         `retrying with fallback "${GEMINI_FALLBACK_MODEL}"`
       );
       modelUsed = GEMINI_FALLBACK_MODEL;
-      const fallbackResult = await ai.models.generateContent({
-        model: GEMINI_FALLBACK_MODEL,
-        contents: prompt,
-      });
-      text = fallbackResult.text ?? '';
+      text = await callModel(GEMINI_FALLBACK_MODEL, prompt);
     }
 
     console.log(`[AnalyzeSimple] Gemini response (model=${modelUsed}): ${text.length} chars`);
+    if (text.length < 50) {
+      console.warn(`[AnalyzeSimple] Short/unexpected response text: ${JSON.stringify(text)}`);
+    }
 
     // ── Parse Gemini JSON response defensively ─────────────────────────────
-    let rawParsed: unknown = null;
-    try {
-      // Strip optional markdown code fences Gemini sometimes includes
-      const cleaned = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/i, '').trim();
-      rawParsed = JSON.parse(cleaned);
-    } catch {
-      console.warn('[AnalyzeSimple] JSON parse failed — using empty result');
-      rawParsed = null;
+    const tryParseJSON = (raw: string): unknown => {
+      try {
+        const cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/i, '').trim();
+        return JSON.parse(cleaned);
+      } catch {
+        return null;
+      }
+    };
+
+    let rawParsed = tryParseJSON(text);
+
+    // ── If JSON parse failed or text was too short, retry once with an explicit reminder ──
+    if (!rawParsed && text.length < 200) {
+      console.warn('[AnalyzeSimple] First response not valid JSON — retrying with explicit JSON reminder');
+      const retryPrompt = prompt + '\n\nIMPORTANT: Your response MUST be a valid JSON object starting with { and ending with }. No other text.';
+      try {
+        const retryText = await callModel(modelUsed, retryPrompt);
+        console.log(`[AnalyzeSimple] Retry response: ${retryText.length} chars`);
+        rawParsed = tryParseJSON(retryText);
+        if (!rawParsed) {
+          console.warn(`[AnalyzeSimple] Retry also failed. Retry text: ${JSON.stringify(retryText.slice(0, 200))}`);
+        }
+      } catch (retryErr) {
+        console.warn(`[AnalyzeSimple] Retry call failed: ${(retryErr as Error).message}`);
+      }
+    } else if (!rawParsed) {
+      console.warn(`[AnalyzeSimple] JSON parse failed. Response preview: ${JSON.stringify(text.slice(0, 200))}`);
     }
 
     const result = safeParseSimpleAnalysis(rawParsed);
 
     // If Gemini returned nothing usable, fall back to mock rather than empty UI
     if (result.functions.length === 0) {
+      console.warn('[AnalyzeSimple] No usable functions from Gemini — returning mock');
       const mockResult = buildMockResult(code);
       enrichWithAstData(mockResult, code, language);
       return res.json({ success: true, mock: true, result: mockResult, modelUsed });
