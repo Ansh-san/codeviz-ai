@@ -97,7 +97,7 @@ Open **http://localhost:5173** in your browser.
 | Variable | Required | Default | Description |
 |---|---|---|---|
 | `GEMINI_API_KEY` | ✅ | — | Google Gemini API key |
-| `GITHUB_TOKEN` | ☑️ | — | GitHub PAT for 5000 req/hr (vs 60 unauthenticated). Required for repos > ~50 files. |
+| `GITHUB_TOKEN` | ☑️ | — | GitHub PAT. Optional for public repos — analysis now makes only 3 GitHub calls total (2 metadata + 1 tarball) regardless of repo size. Only required for private repos or very high anonymous request volume (>60 req/hr). |
 | `PORT` | ☑️ | `3001` | HTTP port |
 | `CORS_ORIGINS` | ☑️ | `http://localhost:5173` | Comma-separated list of allowed frontend origins. Set this for deployment. |
 | `RATE_LIMIT_WINDOW_MS` | ☑️ | `900000` (15 min) | Rate limit window in milliseconds |
