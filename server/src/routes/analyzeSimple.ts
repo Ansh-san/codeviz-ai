@@ -2,6 +2,7 @@ import express, { Request, Response } from 'express';
 import { GoogleGenAI } from '@google/genai';
 import { parsePython } from '../parsers/pythonParser';
 import { parseJava } from '../parsers/javaParser';
+import { parseJavaScript } from '../parsers/javascriptParser';
 
 const router = express.Router();
 
@@ -170,10 +171,14 @@ ${code.slice(0, 4000)}
 // ── Mock fallback ────────────────────────────────────────────────────────────
 
 function buildMockResult(code: string): SimpleAnalysisResult {
-  const fnMatch = code.match(/def\s+(\w+)\s*\(([^)]*)\)(?:\s*->\s*(\S+))?/);
-  const name       = fnMatch?.[1] ?? 'solution';
-  const params     = fnMatch?.[2] ?? '';
-  const returnType = fnMatch?.[3] ?? '';
+  // Try Python def, then Java/JS function / arrow function patterns
+  const fnMatch =
+    code.match(/def\s+(\w+)\s*\(([^)]*)\)(?:\s*->\s*(\S+))?/) ||
+    code.match(/(?:function\s+(\w+)|(?:const|let|var)\s+(\w+)\s*=\s*(?:async\s*)?(?:function|\([^)]*\)\s*=>))\s*\(([^)]*)\)(?:\s*:\s*(\S+))?/) ||
+    null;
+  const name       = fnMatch?.[1] ?? fnMatch?.[2] ?? 'solution';
+  const params     = fnMatch?.[3] ?? fnMatch?.[2] ?? '';
+  const returnType = fnMatch?.[4] ?? fnMatch?.[3] ?? '';
   return {
     functions: [{
       name,
@@ -203,7 +208,16 @@ function enrichWithAstData(
   language: string
 ): void {
   try {
-    const parseResult = language === 'java' ? parseJava(code) : parsePython(code);
+    let parseResult;
+    if (language === 'java') {
+      parseResult = parseJava(code);
+    } else if (language === 'javascript') {
+      parseResult = parseJavaScript(code, 'tsx');
+    } else if (language === 'typescript') {
+      parseResult = parseJavaScript(code, 'typescript');
+    } else {
+      parseResult = parsePython(code);
+    }
     // Build a name → loopNestingDepth map from the AST nodes
     const depthByName = new Map<string, number>();
     for (const node of parseResult.nodes) {

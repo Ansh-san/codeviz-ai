@@ -158,9 +158,95 @@ public class LinkedList<T> {
 }
 `;
 
+const JAVASCRIPT_SAMPLE = `// Quick-sort implementation in JavaScript
+function quickSort(arr) {
+  if (arr.length <= 1) return arr;
+  const pivot = arr[Math.floor(arr.length / 2)];
+  const left  = arr.filter(x => x < pivot);
+  const mid   = arr.filter(x => x === pivot);
+  const right = arr.filter(x => x > pivot);
+  return [...quickSort(left), ...mid, ...quickSort(right)];
+}
+
+const binarySearch = (arr, target) => {
+  let lo = 0, hi = arr.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (arr[mid] === target) return mid;
+    if (arr[mid] < target) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return -1;
+};
+
+class Stack {
+  constructor() { this.items = []; }
+  push(val) { this.items.push(val); }
+  pop()  { return this.items.pop(); }
+  peek() { return this.items[this.items.length - 1]; }
+  isEmpty() { return this.items.length === 0; }
+}
+`;
+
+const TYPESCRIPT_SAMPLE = `// Merge-sort with TypeScript type annotations
+function mergeSort<T>(arr: T[], cmp: (a: T, b: T) => number = (a, b) => (a < b ? -1 : 1)): T[] {
+  if (arr.length <= 1) return arr;
+  const mid = Math.floor(arr.length / 2);
+  const left  = mergeSort(arr.slice(0, mid), cmp);
+  const right = mergeSort(arr.slice(mid), cmp);
+  return merge(left, right, cmp);
+}
+
+function merge<T>(l: T[], r: T[], cmp: (a: T, b: T) => number): T[] {
+  const result: T[] = [];
+  let i = 0, j = 0;
+  while (i < l.length && j < r.length) {
+    result.push(cmp(l[i], r[j]) <= 0 ? l[i++] : r[j++]);
+  }
+  return [...result, ...l.slice(i), ...r.slice(j)];
+}
+
+class MinHeap<T> {
+  private data: T[] = [];
+  constructor(private cmp: (a: T, b: T) => number) {}
+  push(val: T): void { this.data.push(val); this.bubbleUp(); }
+  pop(): T | undefined {
+    const top = this.data[0];
+    const last = this.data.pop()!;
+    if (this.data.length > 0) { this.data[0] = last; this.sinkDown(); }
+    return top;
+  }
+  private bubbleUp(): void {
+    let i = this.data.length - 1;
+    while (i > 0) {
+      const parent = (i - 1) >> 1;
+      if (this.cmp(this.data[i], this.data[parent]) < 0) {
+        [this.data[i], this.data[parent]] = [this.data[parent], this.data[i]];
+        i = parent;
+      } else break;
+    }
+  }
+  private sinkDown(): void {
+    let i = 0;
+    const n = this.data.length;
+    while (true) {
+      const l = 2 * i + 1, r = 2 * i + 2;
+      let smallest = i;
+      if (l < n && this.cmp(this.data[l], this.data[smallest]) < 0) smallest = l;
+      if (r < n && this.cmp(this.data[r], this.data[smallest]) < 0) smallest = r;
+      if (smallest === i) break;
+      [this.data[i], this.data[smallest]] = [this.data[smallest], this.data[i]];
+      i = smallest;
+    }
+  }
+}
+`;
+
 const SAMPLES = {
   python: PYTHON_SAMPLE,
-  java: JAVA_SAMPLE
+  java: JAVA_SAMPLE,
+  javascript: JAVASCRIPT_SAMPLE,
+  typescript: TYPESCRIPT_SAMPLE
 };
 
 export default function CodeEditor({ code, language, onCodeChange, onLanguageChange, onParse, loading, viewMode, onViewModeChange }) {
@@ -201,6 +287,20 @@ export default function CodeEditor({ code, language, onCodeChange, onLanguageCha
               id="lang-java"
             >
               Java
+            </button>
+            <button
+              className={`lang-btn ${language === 'javascript' ? 'lang-btn--active' : ''}`}
+              onClick={() => onLanguageChange('javascript')}
+              id="lang-javascript"
+            >
+              JS
+            </button>
+            <button
+              className={`lang-btn ${language === 'typescript' ? 'lang-btn--active' : ''}`}
+              onClick={() => onLanguageChange('typescript')}
+              id="lang-typescript"
+            >
+              TS
             </button>
           </div>
 
@@ -263,7 +363,7 @@ export default function CodeEditor({ code, language, onCodeChange, onLanguageCha
           className="code-editor__textarea"
           value={code}
           onChange={e => onCodeChange(e.target.value)}
-          placeholder={`Paste your ${language === 'python' ? 'Python' : 'Java'} code here...\n\nOr click "Sample" to load a demo.`}
+          placeholder={`Paste your ${{ python: 'Python', java: 'Java', javascript: 'JavaScript', typescript: 'TypeScript' }[language] ?? language} code here...\n\nOr click "Sample" to load a demo.`}
           spellCheck={false}
           autoCorrect="off"
           autoCapitalize="off"

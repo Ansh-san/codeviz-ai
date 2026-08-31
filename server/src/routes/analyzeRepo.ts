@@ -52,6 +52,7 @@ import tar from 'tar';
 import { LRUCache } from 'lru-cache';
 import { parsePython } from '../parsers/pythonParser';
 import { parseJava } from '../parsers/javaParser';
+import { parseJavaScript } from '../parsers/javascriptParser';
 import type { GraphNode, GraphEdge, RepoAnalysisResult } from '../types';
 
 const router = express.Router();
@@ -75,7 +76,7 @@ const SKIP_DIRS = new Set([
   '.gradle', 'out', 'bin', '.idea', '.vscode'
 ]);
 
-const SUPPORTED_EXT = new Set(['.py', '.java']);
+const SUPPORTED_EXT = new Set(['.py', '.java', '.js', '.jsx', '.ts', '.tsx']);
 
 // ── GitHub API helpers ────────────────────────────────────────────────────────
 
@@ -354,7 +355,10 @@ router.post('/', async (req: Request<object, object, AnalyzeRepoBody>, res: Resp
           label: file.relPath.split('/').pop() ?? file.relPath,
           nodeType: 'file',
           filePath: file.relPath,
-          language: ext === '.py' ? 'python' : 'java',
+          language:
+            ext === '.py' ? 'python' :
+            ext === '.java' ? 'java' :
+            (ext === '.ts' || ext === '.tsx') ? 'typescript' : 'javascript',
           lineNumber: 1,
           code: `// ${file.relPath}`,
           methodCount: 0
@@ -379,7 +383,17 @@ router.post('/', async (req: Request<object, object, AnalyzeRepoBody>, res: Resp
         }
 
         const filePrefix = `f${parsedCount}_`;
-        const parseResult = ext === '.py' ? parsePython(content) : parseJava(content);
+        let parseResult;
+        if (ext === '.py') {
+          parseResult = parsePython(content);
+        } else if (ext === '.java') {
+          parseResult = parseJava(content);
+        } else if (ext === '.jsx' || ext === '.tsx') {
+          parseResult = parseJavaScript(content, 'tsx');
+        } else {
+          // .js or .ts
+          parseResult = parseJavaScript(content, 'typescript');
+        }
 
         const idMap: Record<string, string> = {};
         parseResult.nodes.forEach(n => {
@@ -448,8 +462,8 @@ router.post('/', async (req: Request<object, object, AnalyzeRepoBody>, res: Resp
         const importedLabel = imp.data.label;
         for (const [otherPath] of Object.entries(moduleExports)) {
           if (otherPath === filePath) continue;
-          const otherStem = otherPath.replace(/\.(py|java)$/, '').replace(/\//g, '.');
-          const otherName = otherPath.split('/').pop()?.replace(/\.(py|java)$/, '') ?? '';
+          const otherStem = otherPath.replace(/\.(py|java|[jt]sx?)$/, '').replace(/\//g, '.');
+          const otherName = otherPath.split('/').pop()?.replace(/\.(py|java|[jt]sx?)$/, '') ?? '';
           if (
             importedLabel === otherName ||
             importedLabel === otherStem ||

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * loopNestingDepth.ts
  *
  * Pure, deterministic utility for computing the maximum loop-nesting depth
@@ -16,15 +16,17 @@
 type TSNode = any;
 
 /**
- * Node types that represent a loop statement in Python and Java grammars.
+ * Node types that represent a loop statement in Python, Java, and JS/TS grammars.
  *
  *  Python: for_statement, while_statement, for_in_statement (alias in some grammars)
  *  Java:   for_statement, enhanced_for_statement, while_statement, do_statement
+ *  JS/TS:  for_statement, while_statement, for_in_statement, for_of_statement, do_statement
  */
 const LOOP_NODE_TYPES = new Set([
   'for_statement',
   'while_statement',
   'for_in_statement',
+  'for_of_statement',
   'enhanced_for_statement',
   'do_statement',
 ]);
@@ -36,6 +38,8 @@ const LOOP_NODE_TYPES = new Set([
  *
  *  Python: function_definition, async_function_definition, decorated_definition
  *  Java:   method_declaration, constructor_declaration, lambda_expression
+ *  JS/TS:  function_declaration, function, arrow_function, function_expression,
+ *          generator_function_declaration, generator_function, method_definition
  */
 const FUNCTION_SCOPE_TYPES = new Set([
   'function_definition',
@@ -44,6 +48,14 @@ const FUNCTION_SCOPE_TYPES = new Set([
   'method_declaration',
   'constructor_declaration',
   'lambda_expression',
+  // JavaScript / TypeScript
+  'function_declaration',
+  'function',
+  'arrow_function',
+  'function_expression',
+  'generator_function_declaration',
+  'generator_function',
+  'method_definition',
 ]);
 
 /**

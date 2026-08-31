@@ -1,6 +1,7 @@
 import express, { Request, Response } from 'express';
 import { parsePython } from '../parsers/pythonParser';
 import { parseJava } from '../parsers/javaParser';
+import { parseJavaScript } from '../parsers/javascriptParser';
 
 const router = express.Router();
 
@@ -8,6 +9,8 @@ interface ParseRequestBody {
   code?: string;
   language?: string;
 }
+
+const SUPPORTED_LANGUAGES = ['python', 'java', 'javascript', 'typescript'];
 
 router.post('/', (req: Request<object, object, ParseRequestBody>, res: Response) => {
   try {
@@ -18,13 +21,26 @@ router.post('/', (req: Request<object, object, ParseRequestBody>, res: Response)
     }
 
     const lang = (language || 'python').toLowerCase().trim();
-    if (!['python', 'java'].includes(lang)) {
-      return res.status(400).json({ error: 'Unsupported language. Use "python" or "java"' });
+    if (!SUPPORTED_LANGUAGES.includes(lang)) {
+      return res.status(400).json({
+        error: `Unsupported language. Use one of: ${SUPPORTED_LANGUAGES.join(', ')}`
+      });
     }
 
     console.log(`[Parse] Language: ${lang}, Code length: ${code.length} chars`);
 
-    const result = lang === 'python' ? parsePython(code) : parseJava(code);
+    let result;
+    if (lang === 'python') {
+      result = parsePython(code);
+    } else if (lang === 'java') {
+      result = parseJava(code);
+    } else if (lang === 'javascript') {
+      // tsx grammar is a superset — handles plain JS and JSX
+      result = parseJavaScript(code, 'tsx');
+    } else {
+      // typescript
+      result = parseJavaScript(code, 'typescript');
+    }
 
     // Deduplicate edges (same source/target/type triple)
     const seenEdges = new Set<string>();
