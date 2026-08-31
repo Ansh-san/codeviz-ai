@@ -4,6 +4,9 @@
 
 Paste Python or Java code (or point it at a public GitHub repo) and CodeViz AI parses it with a real tree-sitter AST, renders the class/function graph in an interactive ReactFlow canvas, and lets you click any node to get a Gemini AI explanation — either a deep technical breakdown or a plain-English analogy.
 
+🔗 **[Live Demo](https://codeviz-ai.netlify.app/)**
+
+---
 ---
 
 ## Screenshot
