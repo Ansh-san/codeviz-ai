@@ -160,12 +160,35 @@ function RecursionTrace({ trace }) {
 }
 
 // ── Individual function card ──────────────────────────────────────────────────
-function FunctionCard({ fn, isMain }) {
+function FunctionCard({ fn, isMain, onNodeClick, language }) {
   const patternColor = PATTERN_COLORS[fn.pattern] || 'pattern--muted';
   const hasComplexity = fn.complexity?.time || fn.complexity?.space;
 
+  const handleClick = () => {
+    if (!onNodeClick) return;
+    // Build a synthetic node that matches what handleNodeClick + AIPanel expect
+    const syntheticNode = {
+      id: fn.name,
+      type: 'functionNode',
+      data: {
+        label:    fn.name,
+        nodeType: 'function',
+        code:     fn.code || `// ${fn.name}`,
+        params:   fn.params ? fn.params.split(',').map(p => p.trim()).filter(Boolean) : [],
+        returnType: fn.returnType || null,
+        language: language || 'python',
+        isRecursive: fn.isRecursive || false,
+      },
+    };
+    onNodeClick(syntheticNode);
+  };
+
   return (
-    <div className={`sm-card ${isMain ? 'sm-card--main' : 'sm-card--helper'}`}>
+    <div
+      className={`sm-card ${isMain ? 'sm-card--main' : 'sm-card--helper'} ${onNodeClick ? 'sm-card--clickable' : ''}`}
+      onClick={handleClick}
+      title={onNodeClick ? `Click to inspect ${fn.name} with AI` : undefined}
+    >
       {/* Card role label */}
       <div className="sm-card__role">
         {isMain ? '⬡ Main Function' : '⬡ Helper Function'}
@@ -318,7 +341,7 @@ function MockBanner() {
  *   result   — { functions: FunctionAnalysis[] } or null
  *   isMock   — whether the result came from the mock fallback
  */
-export default function SimpleModeView({ loading, error, result, isMock }) {
+export default function SimpleModeView({ loading, error, result, isMock, onNodeClick, language }) {
   if (loading) return <SimpleModeLoading />;
   if (error)   return <SimpleModeError error={error} />;
   if (!result || result.functions.length === 0) return <SimpleModeEmpty />;
@@ -338,7 +361,7 @@ export default function SimpleModeView({ loading, error, result, isMock }) {
       <div className="simple-view__cards">
         {sorted.map((fn, idx) => (
           <div key={fn.name + idx} className="simple-view__card-slot">
-            <FunctionCard fn={fn} isMain={fn.role === 'main'} />
+            <FunctionCard fn={fn} isMain={fn.role === 'main'} onNodeClick={onNodeClick} language={language} />
             {/* Draw "calls" arrow between consecutive cards */}
             {idx < sorted.length - 1 && <CallsArrow />}
           </div>

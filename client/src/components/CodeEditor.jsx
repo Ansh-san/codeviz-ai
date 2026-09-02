@@ -265,69 +265,13 @@ export default function CodeEditor({ code, language, onCodeChange, onLanguageCha
 
   return (
     <div className="code-editor">
-      {/* Editor Header */}
-      <div className="code-editor__header">
+      {/* Editor Header — Row 1: title + utility buttons */}
+      <div className="code-editor__header code-editor__header--top">
         <div className="code-editor__title">
-          <Code2 size={16} className="code-editor__title-icon" />
+          <Code2 size={15} className="code-editor__title-icon" />
           <span>Code Input</span>
         </div>
-        <div className="code-editor__controls">
-          {/* Language Selector */}
-          <div className="lang-selector">
-            <button
-              className={`lang-btn ${language === 'python' ? 'lang-btn--active' : ''}`}
-              onClick={() => onLanguageChange('python')}
-              id="lang-python"
-            >
-              Python
-            </button>
-            <button
-              className={`lang-btn ${language === 'java' ? 'lang-btn--active' : ''}`}
-              onClick={() => onLanguageChange('java')}
-              id="lang-java"
-            >
-              Java
-            </button>
-            <button
-              className={`lang-btn ${language === 'javascript' ? 'lang-btn--active' : ''}`}
-              onClick={() => onLanguageChange('javascript')}
-              id="lang-javascript"
-            >
-              JS
-            </button>
-            <button
-              className={`lang-btn ${language === 'typescript' ? 'lang-btn--active' : ''}`}
-              onClick={() => onLanguageChange('typescript')}
-              id="lang-typescript"
-            >
-              TS
-            </button>
-          </div>
-
-          {/* View Mode Toggle — only shown when prop is provided (Paste Code tab only) */}
-          {onViewModeChange && (
-            <div className="view-mode-toggle" role="group" aria-label="Visualization mode">
-              <button
-                className={`view-mode-btn ${viewMode === 'simple' ? 'view-mode-btn--active' : ''}`}
-                onClick={() => onViewModeChange('simple')}
-                id="btn-simple-mode"
-                title="Simple Mode — clean card view for single functions"
-              >
-                <Layers size={11} />
-                Simple
-              </button>
-              <button
-                className={`view-mode-btn ${viewMode === 'codebase' ? 'view-mode-btn--active' : ''}`}
-                onClick={() => onViewModeChange('codebase')}
-                id="btn-codebase-mode"
-                title="Codebase Mode — full class/method graph"
-              >
-                <LayoutGrid size={11} />
-                Codebase
-              </button>
-            </div>
-          )}
-
+        <div className="code-editor__actions">
           {/* Sample Button */}
           <button
             className="editor-action-btn"
@@ -349,6 +293,65 @@ export default function CodeEditor({ code, language, onCodeChange, onLanguageCha
             <Trash2 size={13} />
           </button>
         </div>
+      </div>
+
+      {/* Editor Header — Row 2: lang selector + view mode toggle */}
+      <div className="code-editor__header code-editor__header--bottom">
+        {/* Language Selector */}
+        <div className="lang-selector">
+          <button
+            className={`lang-btn ${language === 'python' ? 'lang-btn--active' : ''}`}
+            onClick={() => onLanguageChange('python')}
+            id="lang-python"
+          >
+            Python
+          </button>
+          <button
+            className={`lang-btn ${language === 'java' ? 'lang-btn--active' : ''}`}
+            onClick={() => onLanguageChange('java')}
+            id="lang-java"
+          >
+            Java
+          </button>
+          <button
+            className={`lang-btn ${language === 'javascript' ? 'lang-btn--active' : ''}`}
+            onClick={() => onLanguageChange('javascript')}
+            id="lang-javascript"
+          >
+            JS
+          </button>
+          <button
+            className={`lang-btn ${language === 'typescript' ? 'lang-btn--active' : ''}`}
+            onClick={() => onLanguageChange('typescript')}
+            id="lang-typescript"
+          >
+            TS
+          </button>
+        </div>
+
+        {/* View Mode Toggle — only shown when prop is provided (Paste Code tab only) */}
+        {onViewModeChange && (
+          <div className="view-mode-toggle" role="group" aria-label="Visualization mode">
+            <button
+              className={`view-mode-btn ${viewMode === 'simple' ? 'view-mode-btn--active' : ''}`}
+              onClick={() => onViewModeChange('simple')}
+              id="btn-simple-mode"
+              title="Simple Mode — clean card view for single functions"
+            >
+              <Layers size={11} />
+              Simple
+            </button>
+            <button
+              className={`view-mode-btn ${viewMode === 'codebase' ? 'view-mode-btn--active' : ''}`}
+              onClick={() => onViewModeChange('codebase')}
+              id="btn-codebase-mode"
+              title="Codebase Mode — full class/method graph"
+            >
+              <LayoutGrid size={11} />
+              Codebase
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Editor Body */}

@@ -158,7 +158,7 @@ export default function App() {
   const activeLoading = inputMode === 'paste' ? parseLoading : repoLoading;
 
   return (
-    <div className="app">
+    <div className="app" data-language={language}>
       {/* Top Nav Bar */}
       <header className="topbar" role="banner">
         <div className="topbar__brand">
@@ -170,6 +170,11 @@ export default function App() {
             <span className="topbar__badge">AI</span>
           </div>
           <span className="topbar__tagline">Interactive AST Visualizer</span>
+          {inputMode === 'paste' && (
+            <span className="topbar__lang-pill">{
+              { python: '🐍 Python', java: '☕ Java', javascript: '⚡ JS', typescript: '💎 TS' }[language]
+            }</span>
+          )}
         </div>
 
         <div className="topbar__center">
@@ -261,11 +266,13 @@ export default function App() {
         {/* Center: Canvas — Simple Mode or Codebase graph */}
         <section className="canvas-section" aria-label="AST Graph Canvas">
           {viewMode === 'simple' && inputMode === 'paste' ? (
-            <SimpleModeView
+          <SimpleModeView
               loading={simpleLoading}
               error={simpleError}
               result={simpleResult}
               isMock={simpleMock}
+              onNodeClick={handleNodeClick}
+              language={language}
             />
           ) : (
             <ReactFlowProvider>
