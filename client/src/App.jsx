@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { ReactFlowProvider } from 'reactflow';
 import CodeEditor from './components/CodeEditor';
 import CanvasView from './components/CanvasView';
@@ -29,10 +29,18 @@ export default function App() {
   const [analysisMode, setAnalysisMode] = useState('tech');
   const [repoMeta, setRepoMeta] = useState(null);
 
-  const { parse, loading: parseLoading, error: parseError } = useParser();
-  const { analyze, loading: analyzeLoading, error: analyzeError, analysis, isMock, clearAnalysis } = useAnalyzer();
-  const { analyzeRepo, loading: repoLoading, error: repoError, progress: repoProgress, clearResult: clearRepo } = useRepoAnalyzer();
-  const { analyze: analyzeSimple, loading: simpleLoading, error: simpleError, result: simpleResult, isMock: simpleMock, clearResult: clearSimple } = useSimpleAnalyzer();
+  const { parse, loading: parseLoading, isWakingUp: parseWaking, error: parseError } = useParser();
+  const { analyze, loading: analyzeLoading, isWakingUp: analyzeWaking, error: analyzeError, analysis, isMock, clearAnalysis } = useAnalyzer();
+  const { analyzeRepo, loading: repoLoading, isWakingUp: repoWaking, error: repoError, progress: repoProgress, clearResult: clearRepo } = useRepoAnalyzer();
+  const { analyze: analyzeSimple, loading: simpleLoading, isWakingUp: simpleWaking, error: simpleError, result: simpleResult, isMock: simpleMock, clearResult: clearSimple } = useSimpleAnalyzer();
+
+  // ── Pre-warm the server on page load ──────────────────────────────────────
+  // Fire-and-forget GET /api/health so the Render free-tier service starts
+  // waking up while the user is still reading the page / typing code.
+  useEffect(() => {
+    const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+    fetch(`${API_BASE}/health`, { method: 'GET' }).catch(() => { /* silently ignore */ });
+  }, []);
 
   // ── Paste-code flow ────────────────────────────────────────────────────────
 
@@ -156,6 +164,7 @@ export default function App() {
 
   const activeError = inputMode === 'paste' ? parseError : repoError;
   const activeLoading = inputMode === 'paste' ? parseLoading : repoLoading;
+  const activeWaking = inputMode === 'paste' ? (parseWaking || simpleWaking) : repoWaking;
 
   return (
     <div className="app" data-language={language}>
@@ -250,6 +259,7 @@ export default function App() {
               onLanguageChange={handleLanguageChange}
               onParse={handleParse}
               loading={parseLoading}
+              isWakingUp={activeWaking}
               viewMode={viewMode}
               onViewModeChange={handleViewModeChange}
             />
@@ -257,6 +267,7 @@ export default function App() {
             <RepoInput
               onAnalyze={handleAnalyzeRepo}
               loading={repoLoading}
+              isWakingUp={repoWaking}
               error={repoError}
               progress={repoProgress}
             />

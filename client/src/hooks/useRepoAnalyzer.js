@@ -1,13 +1,17 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import axios from 'axios';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+
+const COLD_START_THRESHOLD_MS = 5000;
 
 export function useRepoAnalyzer() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
   const [progress, setProgress] = useState(null); // status message
+  const [isWakingUp, setIsWakingUp] = useState(false);
+  const wakeTimerRef = useRef(null);
 
   const analyzeRepo = useCallback(async (repoUrl) => {
     if (!repoUrl?.trim()) {
@@ -17,7 +21,10 @@ export function useRepoAnalyzer() {
     setLoading(true);
     setError(null);
     setResult(null);
+    setIsWakingUp(false);
     setProgress('Fetching repository metadata...');
+
+    wakeTimerRef.current = setTimeout(() => setIsWakingUp(true), COLD_START_THRESHOLD_MS);
 
     try {
       const res = await axios.post(
@@ -48,15 +55,16 @@ export function useRepoAnalyzer() {
         }
       };
     } catch (err) {
-      const msg =
-        err.response?.data?.error ||
-        (err.code === 'ECONNABORTED' ? 'Request timed out (>2 min). Try a smaller repo.' : null) ||
-        err.message ||
-        'Repository analysis failed';
+      const isTimeout = err.code === 'ECONNABORTED' || err.message?.toLowerCase().includes('timeout');
+      const msg = isTimeout
+        ? 'The server took too long to respond (>2 min). The service may still be waking up — try again shortly, or use a smaller repo.'
+        : (err.response?.data?.error || err.message || 'Repository analysis failed');
       setError(msg);
       setProgress(null);
       return null;
     } finally {
+      clearTimeout(wakeTimerRef.current);
+      setIsWakingUp(false);
       setLoading(false);
     }
   }, []);
@@ -67,5 +75,5 @@ export function useRepoAnalyzer() {
     setProgress(null);
   }, []);
 
-  return { analyzeRepo, loading, error, progress, result, clearResult };
+  return { analyzeRepo, loading, isWakingUp, error, progress, result, clearResult };
 }

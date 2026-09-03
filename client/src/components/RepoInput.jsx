@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Search, AlertTriangle, Loader2, PackageCheck } from 'lucide-react';
+import { Search, AlertTriangle, Loader2, PackageCheck, Zap } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 
-export default function RepoInput({ onAnalyze, loading, error, progress }) {
+export default function RepoInput({ onAnalyze, loading, isWakingUp, error, progress }) {
   const [url, setUrl] = useState('');
 
   const handleSubmit = (e) => {
@@ -46,7 +46,7 @@ export default function RepoInput({ onAnalyze, loading, error, progress }) {
           disabled={loading || !url.trim()}
         >
           {loading ? (
-            <><Loader2 size={14} className="spin" /> Analyzing...</>
+            <><Loader2 size={14} className="spin" /> {isWakingUp ? 'Waking up...' : 'Analyzing...'}</>
           ) : (
             <><Search size={14} /> Analyze</>
           )}
@@ -58,6 +58,17 @@ export default function RepoInput({ onAnalyze, loading, error, progress }) {
         <div className="repo-input__progress">
           <Loader2 size={12} className="spin" />
           <span>{progress}</span>
+        </div>
+      )}
+
+      {/* Cold-start banner — shown only after 5 s of waiting */}
+      {isWakingUp && (
+        <div className="waking-up-banner" role="status" aria-live="polite">
+          <Zap size={13} className="waking-up-banner__icon" />
+          <span>
+            <strong>Waking up the server…</strong> The free hosting tier spins
+            down when idle. First request may take up to a minute.
+          </span>
         </div>
       )}
 

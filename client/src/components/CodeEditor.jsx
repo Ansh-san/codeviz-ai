@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, Code2, Trash2, Play, LayoutGrid, Layers } from 'lucide-react';
+import { ChevronDown, Code2, Trash2, Play, LayoutGrid, Layers, Zap } from 'lucide-react';
 
 const PYTHON_SAMPLE = `class BinarySearchTree:
     """A Binary Search Tree implementation."""
@@ -249,7 +249,7 @@ const SAMPLES = {
   typescript: TYPESCRIPT_SAMPLE
 };
 
-export default function CodeEditor({ code, language, onCodeChange, onLanguageChange, onParse, loading, viewMode, onViewModeChange }) {
+export default function CodeEditor({ code, language, onCodeChange, onLanguageChange, onParse, loading, isWakingUp, viewMode, onViewModeChange }) {
   const [showSamples, setShowSamples] = useState(false);
 
   const loadSample = () => {
@@ -385,7 +385,7 @@ export default function CodeEditor({ code, language, onCodeChange, onLanguageCha
         >
           {loading ? (
             <>
-              <span className="spinner" /> Parsing...
+              <span className="spinner" /> {isWakingUp ? 'Waking up...' : 'Parsing...'}
             </>
           ) : (
             <>
@@ -394,6 +394,17 @@ export default function CodeEditor({ code, language, onCodeChange, onLanguageCha
           )}
         </button>
       </div>
+
+      {/* Cold-start banner — shown only after 5 s of waiting */}
+      {isWakingUp && (
+        <div className="waking-up-banner" role="status" aria-live="polite">
+          <Zap size={13} className="waking-up-banner__icon" />
+          <span>
+            <strong>Waking up the server…</strong> The free hosting tier spins
+            down when idle. First request may take up to a minute.
+          </span>
+        </div>
+      )}
     </div>
   );
 }

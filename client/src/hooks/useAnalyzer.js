@@ -1,33 +1,47 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import axios from 'axios';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+
+const COLD_START_THRESHOLD_MS = 5000;
+const REQUEST_TIMEOUT_MS = 75000;
 
 export function useAnalyzer() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [analysis, setAnalysis] = useState(null);
   const [isMock, setIsMock] = useState(false);
+  const [isWakingUp, setIsWakingUp] = useState(false);
+  const wakeTimerRef = useRef(null);
 
   const analyze = useCallback(async (code, nodeLabel, nodeType, language, mode = 'tech') => {
     setLoading(true);
     setError(null);
     setAnalysis(null);
     setIsMock(false);
+    setIsWakingUp(false);
+
+    wakeTimerRef.current = setTimeout(() => setIsWakingUp(true), COLD_START_THRESHOLD_MS);
+
     try {
       const res = await axios.post(`${API_BASE}/analyze`, {
         code, nodeLabel, nodeType, language, mode
       }, {
-        timeout: 30000
+        timeout: REQUEST_TIMEOUT_MS
       });
       setAnalysis(res.data.analysis);
       setIsMock(!!res.data.mock);
       return res.data.analysis;
     } catch (err) {
-      const msg = err.response?.data?.error || err.message || 'Analysis request failed';
+      const isTimeout = err.code === 'ECONNABORTED' || err.message?.toLowerCase().includes('timeout');
+      const msg = isTimeout
+        ? 'The server took too long to respond. It may be waking up — please try again in a moment.'
+        : (err.response?.data?.error || err.message || 'Analysis request failed');
       setError(msg);
       return null;
     } finally {
+      clearTimeout(wakeTimerRef.current);
+      setIsWakingUp(false);
       setLoading(false);
     }
   }, []);
@@ -38,5 +52,5 @@ export function useAnalyzer() {
     setIsMock(false);
   }, []);
 
-  return { analyze, loading, error, analysis, isMock, clearAnalysis };
+  return { analyze, loading, isWakingUp, error, analysis, isMock, clearAnalysis };
 }

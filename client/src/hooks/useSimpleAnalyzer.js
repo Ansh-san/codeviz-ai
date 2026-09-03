@@ -1,7 +1,11 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import axios from 'axios';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
+
+const COLD_START_THRESHOLD_MS = 5000;
+// Slightly longer — structured JSON prompt needs more tokens; still covers cold start
+const REQUEST_TIMEOUT_MS = 75000;
 
 /**
  * Hook for the /api/analyze-simple endpoint.
@@ -13,27 +17,37 @@ export function useSimpleAnalyzer() {
   const [error, setError]       = useState(null);
   const [result, setResult]     = useState(null);
   const [isMock, setIsMock]     = useState(false);
+  const [isWakingUp, setIsWakingUp] = useState(false);
+  const wakeTimerRef = useRef(null);
 
   const analyze = useCallback(async (code, language = 'python') => {
     setLoading(true);
     setError(null);
     setResult(null);
     setIsMock(false);
+    setIsWakingUp(false);
+
+    wakeTimerRef.current = setTimeout(() => setIsWakingUp(true), COLD_START_THRESHOLD_MS);
 
     try {
       const res = await axios.post(
         `${API_BASE}/analyze-simple`,
         { code, language },
-        { timeout: 40000 }   // slightly longer — structured JSON prompt needs more tokens
+        { timeout: REQUEST_TIMEOUT_MS }
       );
       setResult(res.data.result);
       setIsMock(!!res.data.mock);
       return res.data.result;
     } catch (err) {
-      const msg = err.response?.data?.error || err.message || 'Simple analysis request failed';
+      const isTimeout = err.code === 'ECONNABORTED' || err.message?.toLowerCase().includes('timeout');
+      const msg = isTimeout
+        ? 'The server took too long to respond. It may be waking up — please try again in a moment.'
+        : (err.response?.data?.error || err.message || 'Simple analysis request failed');
       setError(msg);
       return null;
     } finally {
+      clearTimeout(wakeTimerRef.current);
+      setIsWakingUp(false);
       setLoading(false);
     }
   }, []);
@@ -44,5 +58,5 @@ export function useSimpleAnalyzer() {
     setIsMock(false);
   }, []);
 
-  return { analyze, loading, error, result, isMock, clearResult };
+  return { analyze, loading, isWakingUp, error, result, isMock, clearResult };
 }
