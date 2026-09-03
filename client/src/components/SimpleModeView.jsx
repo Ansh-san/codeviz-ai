@@ -160,20 +160,21 @@ function RecursionTrace({ trace }) {
 }
 
 // ── Individual function card ──────────────────────────────────────────────────
-function FunctionCard({ fn, isMain, onNodeClick, language }) {
+function FunctionCard({ fn, isMain, onNodeClick, language, sourceCode }) {
   const patternColor = PATTERN_COLORS[fn.pattern] || 'pattern--muted';
   const hasComplexity = fn.complexity?.time || fn.complexity?.space;
 
   const handleClick = () => {
     if (!onNodeClick) return;
-    // Build a synthetic node that matches what handleNodeClick + AIPanel expect
+    // Build a synthetic node that matches what handleNodeClick + AIPanel expect.
+    // Use the full sourceCode (whole snippet) so the AI has real code to analyse.
     const syntheticNode = {
       id: fn.name,
       type: 'functionNode',
       data: {
         label:    fn.name,
         nodeType: 'function',
-        code:     fn.code || `// ${fn.name}`,
+        code:     sourceCode || fn.code || `// ${fn.name}`,
         params:   fn.params ? fn.params.split(',').map(p => p.trim()).filter(Boolean) : [],
         returnType: fn.returnType || null,
         language: language || 'python',
@@ -341,7 +342,7 @@ function MockBanner() {
  *   result   — { functions: FunctionAnalysis[] } or null
  *   isMock   — whether the result came from the mock fallback
  */
-export default function SimpleModeView({ loading, error, result, isMock, onNodeClick, language }) {
+export default function SimpleModeView({ loading, error, result, isMock, onNodeClick, language, sourceCode }) {
   if (loading) return <SimpleModeLoading />;
   if (error)   return <SimpleModeError error={error} />;
   if (!result || result.functions.length === 0) return <SimpleModeEmpty />;
@@ -361,7 +362,7 @@ export default function SimpleModeView({ loading, error, result, isMock, onNodeC
       <div className="simple-view__cards">
         {sorted.map((fn, idx) => (
           <div key={fn.name + idx} className="simple-view__card-slot">
-            <FunctionCard fn={fn} isMain={fn.role === 'main'} onNodeClick={onNodeClick} language={language} />
+            <FunctionCard fn={fn} isMain={fn.role === 'main'} onNodeClick={onNodeClick} language={language} sourceCode={sourceCode} />
             {/* Draw "calls" arrow between consecutive cards */}
             {idx < sorted.length - 1 && <CallsArrow />}
           </div>

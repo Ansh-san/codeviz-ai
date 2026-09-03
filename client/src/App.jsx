@@ -273,6 +273,7 @@ export default function App() {
               isMock={simpleMock}
               onNodeClick={handleNodeClick}
               language={language}
+              sourceCode={code}
             />
           ) : (
             <ReactFlowProvider>

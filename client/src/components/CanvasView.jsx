@@ -170,12 +170,16 @@ export default function CanvasView({ graphData, onNodeClick, selectedNodeId }) {
     setNodes(injectCallbacks(ln, handleToggleCollapseRef.current, selectedNodeId));
     setEdges(le);
 
-    // Re-fit the viewport after re-layout so new positions are visible
+    // Double-rAF: first frame lets React commit the new nodes/edges to the DOM;
+    // the second frame lets the browser paint them — only then fitView has
+    // accurate positions to zoom to.
     requestAnimationFrame(() => {
-      const visibleCount = ln.filter(n => !n.hidden).length;
-      const fitPadding = visibleCount <= 3 ? 0.4 : 0.18;
-      const fitMaxZoom = visibleCount <= 3 ? 0.9 : 1.5;
-      fitView({ padding: fitPadding, maxZoom: fitMaxZoom, duration: 400 });
+      requestAnimationFrame(() => {
+        const visibleCount = ln.filter(n => !n.hidden).length;
+        const fitPadding = visibleCount <= 3 ? 0.4 : 0.18;
+        const fitMaxZoom = visibleCount <= 3 ? 0.9 : 1.5;
+        fitView({ padding: fitPadding, maxZoom: fitMaxZoom, duration: 400 });
+      });
     });
   }, [collapsedIds, selectedNodeId, injectCallbacks, setNodes, setEdges, fitView]);
 
