@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: codeviz-ai-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false          # Render will prompt you for this — never commit real keys
+      - key: GEMINI_MODEL
+        value: gemini-3.6-flash
+      - key: GEMINI_FALLBACK_MODEL
+        value: gemini-3.5-flash
+      - key: CORS_ORIGINS
+        sync: false          # Set to your deployed frontend URL after first deploy
+      - key: GITHUB_TOKEN
+        sync: false          # Optional — only needed for private repos or high volume
+      - key: PORT
+        value: 10000         # Render assigns this automatically; set explicitly for clarity
+      - key: RATE_LIMIT_WINDOW_MS
+        value: 900000        # 15 minutes
+      - key: RATE_LIMIT_MAX
+        value: 20            # requests per window per IP
