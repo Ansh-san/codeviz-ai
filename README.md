@@ -9,11 +9,26 @@ Paste Python or Java code (or point it at a public GitHub repo) and CodeViz AI p
 ---
 ---
 
-## Screenshot
+## Screenshots
 
-![CodeViz AI — Simple Mode showing DSA pattern labels and complexity skyline](https://codeviz-ai.netlify.app/)
+### Simple Mode — DSA pattern recognition + complexity analysis
+| Python | Java |
+|--------|------|
+| ![Simple Mode Python](./images/screenshot-simple-python.png) | ![Simple Mode Java](./images/screenshot-simple-java.png) |
 
-> **[→ Try the live demo](https://codeviz-ai.netlify.app/)** — paste any Python, Java, or JavaScript snippet and see it visualized instantly. No signup required.
+| JavaScript | TypeScript |
+|------------|------------|
+| ![Simple Mode JS](./images/screenshot-simple-JS.png) | ![Simple Mode TS](./images/screenshot-simple-ts.png) |
+
+### Codebase Mode — Interactive AST graph
+| Python | Java |
+|--------|------|
+| ![Codebase Mode Python](./images/screenshot-codebase-python.png) | ![Codebase Mode Java](./images/screenshot-codebase-java.png) |
+
+| JavaScript | TypeScript |
+|------------|------------|
+| ![Codebase Mode JS](./images/screenshot-codebase-JS.png) | ![Codebase Mode TS](./images/screenshot-codebase-ts.png) |
+
 
 ---
 
