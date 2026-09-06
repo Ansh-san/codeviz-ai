@@ -11,9 +11,9 @@ Paste Python or Java code (or point it at a public GitHub repo) and CodeViz AI p
 
 ## Screenshot
 
-> _Screenshot placeholder — deploy the app and add one here._
->
-> Key UI areas: left panel (code editor / GitHub URL input) · center (ReactFlow graph with class nodes, function nodes, call/inheritance edges, hover highlights) · right panel (AI Inspector with Technical / Plain English toggle).
+![CodeViz AI — Simple Mode showing DSA pattern labels and complexity skyline](https://codeviz-ai.netlify.app/)
+
+> **[→ Try the live demo](https://codeviz-ai.netlify.app/)** — paste any Python, Java, or JavaScript snippet and see it visualized instantly. No signup required.
 
 ---
 
@@ -36,6 +36,7 @@ graph TD
         AnalyzeRepo["POST /api/analyze-repo\nGitHub API + LRU cache"]
         PY[pythonParser.ts]
         JA[javaParser.ts]
+        JS[javascriptParser.ts]
     end
 
     GH["GitHub REST API"]
@@ -47,13 +48,16 @@ graph TD
     RI -->|POST repoUrl| AnalyzeRepo
     Parse --> PY
     Parse --> JA
+    Parse --> JS
     PY -->|ParseResult| Parse
     JA -->|ParseResult| Parse
+    JS -->|ParseResult| Parse
     Parse -->|nodes + edges| CV
     AnalyzeRepo --> GH
     GH -->|file tree + content| AnalyzeRepo
     AnalyzeRepo --> PY
     AnalyzeRepo --> JA
+    AnalyzeRepo --> JS
     AnalyzeRepo -->|nodes + edges| CV
     CV -->|node click| AI
     AI -->|POST code + mode| Analyze
@@ -122,6 +126,7 @@ Open **http://localhost:5173** in your browser.
 |---|---|---|
 | Python | `.py` | Classes, functions (`async def`, decorated, nested-safe), inheritance, method membership, call edges, imports |
 | Java | `.java` | Classes / interfaces / enums, methods, constructors, `extends` / `implements` edges, call edges, imports |
+| JavaScript / TypeScript | `.js`, `.jsx`, `.ts`, `.tsx` | Classes, functions, arrow functions, async functions, nested closures, imports |
 
 > **Adding a new language**: install the `tree-sitter-<lang>` binding, implement a parser following the `ParseResult` interface in `server/src/types.ts`, and register it in `server/src/routes/parse.ts` and `analyzeRepo.ts`.
 
