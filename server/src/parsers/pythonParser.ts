@@ -160,7 +160,7 @@ export function parsePython(code: string): ParseResult {
 
   const parser = new Parser();
   parser.setLanguage(PythonLanguage);
-  const tree = parser.parse(code);
+  const tree = parser.parse(code, undefined, { bufferSize: 1024 * 1024 });
 
   const nodes: GraphNode[] = [];
   const edges: GraphEdge[] = [];

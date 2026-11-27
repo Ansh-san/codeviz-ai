@@ -321,11 +321,10 @@ function SimpleModeEmpty() {
 }
 
 // ── Mock banner ───────────────────────────────────────────────────────────────
-function MockBanner() {
+function MockBanner({ warning }) {
   return (
     <div className="sm-mock-banner" role="alert">
-      ⚠️ Mock analysis — add <code>GEMINI_API_KEY</code> to{' '}
-      <code>server/.env</code> for real AI results.
+      ⚠️ {warning || 'Mock analysis — Gemini AI unavailable or GEMINI_API_KEY not configured.'}
     </div>
   );
 }
@@ -342,7 +341,7 @@ function MockBanner() {
  *   result   — { functions: FunctionAnalysis[] } or null
  *   isMock   — whether the result came from the mock fallback
  */
-export default function SimpleModeView({ loading, error, result, isMock, onNodeClick, language, sourceCode }) {
+export default function SimpleModeView({ loading, error, result, isMock, mockWarning, onNodeClick, language, sourceCode }) {
   if (loading) return <SimpleModeLoading />;
   if (error)   return <SimpleModeError error={error} />;
   if (!result || result.functions.length === 0) return <SimpleModeEmpty />;
@@ -357,7 +356,7 @@ export default function SimpleModeView({ loading, error, result, isMock, onNodeC
 
   return (
     <div className="simple-view" role="main" aria-label="Simple Mode visualization">
-      {isMock && <MockBanner />}
+      {isMock && <MockBanner warning={mockWarning} />}
 
       <div className="simple-view__cards">
         {sorted.map((fn, idx) => (

@@ -126,7 +126,7 @@ export function safeParseSimpleAnalysis(raw: unknown): SimpleAnalysisResult {
 
 // ── Gemini prompt ────────────────────────────────────────────────────────────
 
-function buildSimplePrompt(code: string, language: string): string {
+export function buildSimplePrompt(code: string, language: string): string {
   const patternList = [...VALID_PATTERNS].join(' | ');
   return `You are an expert competitive-programming coach. Analyse this ${language} snippet.
 
@@ -341,7 +341,7 @@ router.post('/', async (req: Request<object, object, SimpleAnalyzeRequestBody>, 
       success: true,
       mock: true,
       result: (() => { const r = buildMockResult(code ?? ''); enrichWithAstData(r, code ?? '', language ?? 'python'); return r; })(),
-      warning: 'Gemini API error — showing mock result: ' + error.message,
+      warning: 'Gemini API unavailable — showing mock result.',
     });
   }
 });

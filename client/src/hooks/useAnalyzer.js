@@ -11,6 +11,7 @@ export function useAnalyzer() {
   const [error, setError] = useState(null);
   const [analysis, setAnalysis] = useState(null);
   const [isMock, setIsMock] = useState(false);
+  const [mockWarning, setMockWarning] = useState(null);
   const [isWakingUp, setIsWakingUp] = useState(false);
   const wakeTimerRef = useRef(null);
 
@@ -19,6 +20,7 @@ export function useAnalyzer() {
     setError(null);
     setAnalysis(null);
     setIsMock(false);
+    setMockWarning(null);
     setIsWakingUp(false);
 
     wakeTimerRef.current = setTimeout(() => setIsWakingUp(true), COLD_START_THRESHOLD_MS);
@@ -31,6 +33,7 @@ export function useAnalyzer() {
       });
       setAnalysis(res.data.analysis);
       setIsMock(!!res.data.mock);
+      setMockWarning(res.data.warning || null);
       return res.data.analysis;
     } catch (err) {
       const isTimeout = err.code === 'ECONNABORTED' || err.message?.toLowerCase().includes('timeout');
@@ -50,7 +53,8 @@ export function useAnalyzer() {
     setAnalysis(null);
     setError(null);
     setIsMock(false);
+    setMockWarning(null);
   }, []);
 
-  return { analyze, loading, isWakingUp, error, analysis, isMock, clearAnalysis };
+  return { analyze, loading, isWakingUp, error, analysis, isMock, mockWarning, clearAnalysis };
 }

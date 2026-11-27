@@ -1,0 +1,944 @@
+{
+  "recordedAt": "2026-11-27T11:00:31.904Z",
+  "model": "gemini-3.5-flash-lite, gemini-3.1-flash-lite",
+  "fallbackModel": "gemini-3.5-flash",
+  "total": 30,
+  "entries": [
+    {
+      "id": "tp-01",
+      "title": "Valid Palindrome",
+      "language": "python",
+      "expectedPattern": "Two Pointers",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"isPalindrome\",\n      \"params\": \"s: str\",\n      \"returnType\": \"bool\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Two Pointers\",\n      \"complexity\": {\n        \"time\": \"O(n)\",\n        \"space\": \"O(1)\"\n      },\n      \"explanation\": \"The function uses two pointers starting from both ends of the string and moving towards the center, skipping non-alphanumeric characters. It compares the characters case-insensitively at each step to determine if the string reads the same forwards and backwards.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "isPalindrome",
+            "params": "s: str",
+            "returnType": "bool",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Two Pointers",
+            "complexity": {
+              "time": "O(n)",
+              "space": "O(1)"
+            },
+            "explanation": "The function uses two pointers starting from both ends of the string and moving towards the center, skipping non-alphanumeric characters. It compares the characters case-insensitively at each step to determine if the string reads the same forwards and backwards."
+          }
+        ]
+      }
+    },
+    {
+      "id": "tp-02",
+      "title": "Container With Most Water",
+      "language": "javascript",
+      "expectedPattern": "Two Pointers",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"maxArea\",\n      \"params\": \"height: number[]\",\n      \"returnType\": \"number\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Two Pointers\",\n      \"complexity\": {\n        \"time\": \"O(n)\",\n        \"space\": \"O(1)\"\n      },\n      \"explanation\": \"The function uses two pointers starting at both ends of the array to calculate the maximum possible water container area. It iteratively shrinks the window by moving the pointer with the smaller height inward until the pointers meet.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "maxArea",
+            "params": "height: number[]",
+            "returnType": "number",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Two Pointers",
+            "complexity": {
+              "time": "O(n)",
+              "space": "O(1)"
+            },
+            "explanation": "The function uses two pointers starting at both ends of the array to calculate the maximum possible water container area. It iteratively shrinks the window by moving the pointer with the smaller height inward until the pointers meet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sw-01",
+      "title": "Longest Substring Without Repeating Characters",
+      "language": "python",
+      "expectedPattern": "Sliding Window",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"lengthOfLongestSubstring\",\n      \"params\": \"s: str\",\n      \"returnType\": \"int\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Sliding Window\",\n      \"complexity\": {\n        \"time\": \"O(n)\",\n        \"space\": \"O(min(n, a))\"\n      },\n      \"explanation\": \"This function finds the length of the longest substring without repeating characters using a sliding window approach with a hash set. The right pointer expands the window by including characters, while the left pointer shrinks the window whenever a duplicate character is encountered in the set.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "lengthOfLongestSubstring",
+            "params": "s: str",
+            "returnType": "int",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Sliding Window",
+            "complexity": {
+              "time": "O(n)",
+              "space": "O(min(n, a))"
+            },
+            "explanation": "This function finds the length of the longest substring without repeating characters using a sliding window approach with a hash set. The right pointer expands the window by including characters, while the left pointer shrinks the window whenever a duplicate character is encountered in the set."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sw-02",
+      "title": "Minimum Size Subarray Sum",
+      "language": "java",
+      "expectedPattern": "Sliding Window",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"minSubArrayLen\",\n      \"params\": \"target: int, nums: int[]\",\n      \"returnType\": \"int\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Sliding Window\",\n      \"complexity\": {\n        \"time\": \"O(N)\",\n        \"space\": \"O(1)\"\n      },\n      \"explanation\": \"This function finds the minimal length of a contiguous subarray whose sum is greater than or equal to the target using a sliding window approach. It expands the window by moving the right pointer and adding elements, then contracts the window from the left while the sum remains valid, updating the minimum length found.\",\n      \"exampleTrace\": []\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "minSubArrayLen",
+            "params": "target: int, nums: int[]",
+            "returnType": "int",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Sliding Window",
+            "complexity": {
+              "time": "O(N)",
+              "space": "O(1)"
+            },
+            "explanation": "This function finds the minimal length of a contiguous subarray whose sum is greater than or equal to the target using a sliding window approach. It expands the window by moving the right pointer and adding elements, then contracts the window from the left while the sum remains valid, updating the minimum length found.",
+            "exampleTrace": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "bt-01",
+      "title": "Subsets",
+      "language": "python",
+      "expectedPattern": "Backtracking",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"subsets\",\n      \"params\": \"nums: list[int]\",\n      \"returnType\": \"list[list[int]]\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Backtracking\",\n      \"complexity\": {\n        \"time\": \"O(N * 2^N)\",\n        \"space\": \"O(N)\"\n      },\n      \"explanation\": \"The main function initializes the result list and starts the backtracking process to generate all possible subsets by exploring choices with and without each element.\"\n    },\n    {\n      \"name\": \"backtrack\",\n      \"params\": \"start: int, path: list[int]\",\n      \"returnType\": \"None\",\n      \"isRecursive\": true,\n      \"role\": \"helper\",\n      \"pattern\": \"Backtracking\",\n      \"complexity\": {\n        \"time\": \"O(2^N)\",\n        \"space\": \"O(N)\"\n      },\n      \"explanation\": \"A nested helper function that uses backtracking to build subsets recursively. It adds the current path to the result and iterates through remaining elements to branch out further.\",\n      \"exampleTrace\": [\n        {\n          \"call\": \"backtrack(0, [])\"\n        },\n        {\n          \"call\": \"backtrack(1, [1])\"\n        },\n        {\n          \"call\": \"backtrack(2, [1, 2])\"\n        }\n      ]\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "subsets",
+            "params": "nums: list[int]",
+            "returnType": "list[list[int]]",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Backtracking",
+            "complexity": {
+              "time": "O(N * 2^N)",
+              "space": "O(N)"
+            },
+            "explanation": "The main function initializes the result list and starts the backtracking process to generate all possible subsets by exploring choices with and without each element."
+          },
+          {
+            "name": "backtrack",
+            "params": "start: int, path: list[int]",
+            "returnType": "None",
+            "isRecursive": true,
+            "role": "helper",
+            "pattern": "Backtracking",
+            "complexity": {
+              "time": "O(2^N)",
+              "space": "O(N)"
+            },
+            "explanation": "A nested helper function that uses backtracking to build subsets recursively. It adds the current path to the result and iterates through remaining elements to branch out further.",
+            "exampleTrace": [
+              {
+                "call": "backtrack(0, [])"
+              },
+              {
+                "call": "backtrack(1, [1])"
+              },
+              {
+                "call": "backtrack(2, [1, 2])"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bt-02",
+      "title": "Permutations",
+      "language": "typescript",
+      "expectedPattern": "Backtracking",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"permute\",\n      \"params\": \"nums: number[]\",\n      \"returnType\": \"number[][]\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Backtracking\",\n      \"complexity\": { \"time\": \"O(n!)\", \"space\": \"O(n)\" },\n      \"explanation\": \"The main function initializes the result array and tracking structures, then calls the helper function to begin the permutation generation.\"\n    },\n    {\n      \"name\": \"dfs\",\n      \"params\": \"path: number[]\",\n      \"returnType\": \"void\",\n      \"isRecursive\": true,\n      \"role\": \"helper\",\n      \"pattern\": \"Backtracking\",\n      \"complexity\": { \"time\": \"O(n * n!)\", \"space\": \"O(n)\" },\n      \"explanation\": \"This helper function uses backtracking to explore all possible number combinations, adding elements to the path when they are not already used.\",\n      \"exampleTrace\": [\n        { \"call\": \"dfs([])\" },\n        { \"call\": \"dfs([1])\" },\n        { \"call\": \"dfs([1, 2])\" }\n      ]\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "permute",
+            "params": "nums: number[]",
+            "returnType": "number[][]",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Backtracking",
+            "complexity": {
+              "time": "O(n!)",
+              "space": "O(n)"
+            },
+            "explanation": "The main function initializes the result array and tracking structures, then calls the helper function to begin the permutation generation."
+          },
+          {
+            "name": "dfs",
+            "params": "path: number[]",
+            "returnType": "void",
+            "isRecursive": true,
+            "role": "helper",
+            "pattern": "Backtracking",
+            "complexity": {
+              "time": "O(n * n!)",
+              "space": "O(n)"
+            },
+            "explanation": "This helper function uses backtracking to explore all possible number combinations, adding elements to the path when they are not already used.",
+            "exampleTrace": [
+              {
+                "call": "dfs([])"
+              },
+              {
+                "call": "dfs([1])"
+              },
+              {
+                "call": "dfs([1, 2])"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfs-01",
+      "title": "Number of Islands",
+      "language": "python",
+      "expectedPattern": "DFS",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"numIslands\",\n      \"params\": \"grid: list[list[str]]\",\n      \"returnType\": \"int\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"DFS\",\n      \"complexity\": {\n        \"time\": \"O(R * C)\",\n        \"space\": \"O(R * C)\"\n      },\n      \"explanation\": \"Iterates through every cell in the grid and initiates a depth-first search whenever an unvisited land cell ('1') is encountered to explore and sink the entire connected island.\"\n    },\n    {\n      \"name\": \"dfs\",\n      \"params\": \"r, c\",\n      \"returnType\": \"\",\n      \"isRecursive\": true,\n      \"role\": \"helper\",\n      \"pattern\": \"DFS\",\n      \"complexity\": {\n        \"time\": \"O(R * C)\",\n        \"space\": \"O(R * C)\"\n      },\n      \"explanation\": \"Recursively visits all adjacent land cells in the four cardinal directions, marking them as water ('0') to prevent recounting.\",\n      \"exampleTrace\": [\n        { \"call\": \"dfs(0, 0)\" },\n        { \"call\": \"dfs(0, 1)\" },\n        { \"call\": \"dfs(1, 1)\" }\n      ]\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "numIslands",
+            "params": "grid: list[list[str]]",
+            "returnType": "int",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "DFS",
+            "complexity": {
+              "time": "O(R * C)",
+              "space": "O(R * C)"
+            },
+            "explanation": "Iterates through every cell in the grid and initiates a depth-first search whenever an unvisited land cell ('1') is encountered to explore and sink the entire connected island."
+          },
+          {
+            "name": "dfs",
+            "params": "r, c",
+            "returnType": "",
+            "isRecursive": true,
+            "role": "helper",
+            "pattern": "DFS",
+            "complexity": {
+              "time": "O(R * C)",
+              "space": "O(R * C)"
+            },
+            "explanation": "Recursively visits all adjacent land cells in the four cardinal directions, marking them as water ('0') to prevent recounting.",
+            "exampleTrace": [
+              {
+                "call": "dfs(0, 0)"
+              },
+              {
+                "call": "dfs(0, 1)"
+              },
+              {
+                "call": "dfs(1, 1)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfs-02",
+      "title": "Max Depth of Binary Tree",
+      "language": "java",
+      "expectedPattern": "DFS",
+      "acceptablePatterns": [
+        "Recursion"
+      ],
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"maxDepth\",\n      \"params\": \"root: TreeNode\",\n      \"returnType\": \"int\",\n      \"isRecursive\": true,\n      \"role\": \"main\",\n      \"pattern\": \"DFS\",\n      \"complexity\": {\n        \"time\": \"O(N)\",\n        \"space\": \"O(H)\"\n      },\n      \"explanation\": \"This function calculates the maximum depth of a binary tree by recursively finding the maximum depth of the left and right subtrees. For each node, it returns 1 plus the greater of the depths of its two child subtrees, returning 0 if the node is null.\",\n      \"exampleTrace\": [\n        {\n          \"call\": \"maxDepth(node[1])\"\n        },\n        {\n          \"call\": \"maxDepth(node[2])\"\n        },\n        {\n          \"call\": \"maxDepth(null)\"\n        }\n      ]\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "maxDepth",
+            "params": "root: TreeNode",
+            "returnType": "int",
+            "isRecursive": true,
+            "role": "main",
+            "pattern": "DFS",
+            "complexity": {
+              "time": "O(N)",
+              "space": "O(H)"
+            },
+            "explanation": "This function calculates the maximum depth of a binary tree by recursively finding the maximum depth of the left and right subtrees. For each node, it returns 1 plus the greater of the depths of its two child subtrees, returning 0 if the node is null.",
+            "exampleTrace": [
+              {
+                "call": "maxDepth(node[1])"
+              },
+              {
+                "call": "maxDepth(node[2])"
+              },
+              {
+                "call": "maxDepth(null)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bfs-01",
+      "title": "Binary Tree Level Order Traversal",
+      "language": "python",
+      "expectedPattern": "BFS",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"levelOrder\",\n      \"params\": \"root: Optional[TreeNode]\",\n      \"returnType\": \"List[List[int]]\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"BFS\",\n      \"complexity\": {\n        \"time\": \"O(N)\",\n        \"space\": \"O(N)\"\n      },\n      \"explanation\": \"This function performs a breadth-first search (BFS) on a binary tree using a queue to traverse the tree level by level. At each level, it collects the values of all nodes and appends them as a list to the result array.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "levelOrder",
+            "params": "root: Optional[TreeNode]",
+            "returnType": "List[List[int]]",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "BFS",
+            "complexity": {
+              "time": "O(N)",
+              "space": "O(N)"
+            },
+            "explanation": "This function performs a breadth-first search (BFS) on a binary tree using a queue to traverse the tree level by level. At each level, it collects the values of all nodes and appends them as a list to the result array."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bfs-02",
+      "title": "Rotting Oranges",
+      "language": "javascript",
+      "expectedPattern": "BFS",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"orangesRotting\",\n      \"params\": \"grid: number[][]\",\n      \"returnType\": \"number\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"BFS\",\n      \"complexity\": {\n        \"time\": \"O(R * C)\",\n        \"space\": \"O(R * C)\"\n      },\n      \"explanation\": \"This function simulates the rotting process of oranges in a grid using a breadth-first search approach. It first initializes a queue with all initially rotten oranges and counts the fresh ones, then processes neighbors level by level until no more fresh oranges can be reached.\",\n      \"exampleTrace\": []\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "orangesRotting",
+            "params": "grid: number[][]",
+            "returnType": "number",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "BFS",
+            "complexity": {
+              "time": "O(R * C)",
+              "space": "O(R * C)"
+            },
+            "explanation": "This function simulates the rotting process of oranges in a grid using a breadth-first search approach. It first initializes a queue with all initially rotten oranges and counts the fresh ones, then processes neighbors level by level until no more fresh oranges can be reached.",
+            "exampleTrace": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "dp-01",
+      "title": "Climbing Stairs",
+      "language": "python",
+      "expectedPattern": "Dynamic Programming",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"climbStairs\",\n      \"params\": \"n: int\",\n      \"returnType\": \"int\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Dynamic Programming\",\n      \"complexity\": {\n        \"time\": \"O(n)\",\n        \"space\": \"O(n)\"\n      },\n      \"explanation\": \"This function calculates the number of distinct ways to climb to the top of a staircase with n steps, where you can either climb 1 or 2 steps at a time. It uses an iterative dynamic programming approach by building an array where each state is the sum of the previous two states, mirroring the Fibonacci sequence.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "climbStairs",
+            "params": "n: int",
+            "returnType": "int",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Dynamic Programming",
+            "complexity": {
+              "time": "O(n)",
+              "space": "O(n)"
+            },
+            "explanation": "This function calculates the number of distinct ways to climb to the top of a staircase with n steps, where you can either climb 1 or 2 steps at a time. It uses an iterative dynamic programming approach by building an array where each state is the sum of the previous two states, mirroring the Fibonacci sequence."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dp-02",
+      "title": "Coin Change",
+      "language": "java",
+      "expectedPattern": "Dynamic Programming",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"coinChange\",\n      \"params\": \"coins: int[], amount: int\",\n      \"returnType\": \"int\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Dynamic Programming\",\n      \"complexity\": {\n        \"time\": \"O(amount * n)\",\n        \"space\": \"O(amount)\"\n      },\n      \"explanation\": \"This method uses bottom-up dynamic programming to find the minimum number of coins needed to make up the given amount. An array 'dp' is maintained where dp[i] represents the fewest coins needed for amount i, initialized to a value representing infinity. For each amount from 1 to the target, it iterates through all coin denominations to update the minimum coins required.\",\n      \"exampleTrace\": []\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "coinChange",
+            "params": "coins: int[], amount: int",
+            "returnType": "int",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Dynamic Programming",
+            "complexity": {
+              "time": "O(amount * n)",
+              "space": "O(amount)"
+            },
+            "explanation": "This method uses bottom-up dynamic programming to find the minimum number of coins needed to make up the given amount. An array 'dp' is maintained where dp[i] represents the fewest coins needed for amount i, initialized to a value representing infinity. For each amount from 1 to the target, it iterates through all coin denominations to update the minimum coins required.",
+            "exampleTrace": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "dp-03",
+      "title": "House Robber",
+      "language": "typescript",
+      "expectedPattern": "Dynamic Programming",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"rob\",\n      \"params\": \"nums: number[]\",\n      \"returnType\": \"number\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Dynamic Programming\",\n      \"complexity\": {\n        \"time\": \"O(n)\",\n        \"space\": \"O(1)\"\n      },\n      \"explanation\": \"Iterates through the array while maintaining the maximum amount robbed up to the previous two houses. At each step, it decides whether to rob the current house (adding its value to the value from two houses ago) or skip it (keeping the value from the previous house). This space-optimized dynamic programming approach efficiently computes the maximum loot without needing an extra DP array.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "rob",
+            "params": "nums: number[]",
+            "returnType": "number",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Dynamic Programming",
+            "complexity": {
+              "time": "O(n)",
+              "space": "O(1)"
+            },
+            "explanation": "Iterates through the array while maintaining the maximum amount robbed up to the previous two houses. At each step, it decides whether to rob the current house (adding its value to the value from two houses ago) or skip it (keeping the value from the previous house). This space-optimized dynamic programming approach efficiently computes the maximum loot without needing an extra DP array."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bs-01",
+      "title": "Binary Search",
+      "language": "python",
+      "expectedPattern": "Binary Search",
+      "modelUsed": "gemini-3.5-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"search\",\n      \"params\": \"nums: list[int], target: int\",\n      \"returnType\": \"int\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Binary Search\",\n      \"complexity\": {\n        \"time\": \"O(log n)\",\n        \"space\": \"O(1)\"\n      },\n      \"explanation\": \"It finds the index of a target value within a sorted list by repeatedly dividing the search interval in half. If the value is less than the middle element, it narrows the search to the lower half; otherwise, it narrows it to the upper half until the value is found or the interval is empty.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "search",
+            "params": "nums: list[int], target: int",
+            "returnType": "int",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Binary Search",
+            "complexity": {
+              "time": "O(log n)",
+              "space": "O(1)"
+            },
+            "explanation": "It finds the index of a target value within a sorted list by repeatedly dividing the search interval in half. If the value is less than the middle element, it narrows the search to the lower half; otherwise, it narrows it to the upper half until the value is found or the interval is empty."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bs-02",
+      "title": "Find Minimum in Rotated Sorted Array",
+      "language": "javascript",
+      "expectedPattern": "Binary Search",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"findMin\",\n      \"params\": \"nums: Array<number>\",\n      \"returnType\": \"number\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Binary Search\",\n      \"complexity\": {\n        \"time\": \"O(log n)\",\n        \"space\": \"O(1)\"\n      },\n      \"explanation\": \"This function performs a binary search on a rotated sorted array to find the minimum element. By comparing the middle element with the high index element, it narrows down the search space to the partition containing the pivot point.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "findMin",
+            "params": "nums: Array<number>",
+            "returnType": "number",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Binary Search",
+            "complexity": {
+              "time": "O(log n)",
+              "space": "O(1)"
+            },
+            "explanation": "This function performs a binary search on a rotated sorted array to find the minimum element. By comparing the middle element with the high index element, it narrows down the search space to the partition containing the pivot point."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gr-01",
+      "title": "Jump Game",
+      "language": "python",
+      "expectedPattern": "Greedy",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"canJump\",\n      \"params\": \"nums: list[int]\",\n      \"returnType\": \"bool\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Greedy\",\n      \"complexity\": {\n        \"time\": \"O(n)\",\n        \"space\": \"O(1)\"\n      },\n      \"explanation\": \"The function iterates through the list while maintaining the farthest reachable index. If the current index exceeds the farthest reachable point, it means the end is unreachable; otherwise, it updates the farthest reach by comparing it with current index plus the maximum jump at that position.\",\n      \"exampleTrace\": []\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "canJump",
+            "params": "nums: list[int]",
+            "returnType": "bool",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Greedy",
+            "complexity": {
+              "time": "O(n)",
+              "space": "O(1)"
+            },
+            "explanation": "The function iterates through the list while maintaining the farthest reachable index. If the current index exceeds the farthest reachable point, it means the end is unreachable; otherwise, it updates the farthest reach by comparing it with current index plus the maximum jump at that position.",
+            "exampleTrace": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "gr-02",
+      "title": "Best Time to Buy and Sell Stock II",
+      "language": "java",
+      "expectedPattern": "Greedy",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"maxProfit\",\n      \"params\": \"prices: int[]\",\n      \"returnType\": \"int\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Greedy\",\n      \"complexity\": {\n        \"time\": \"O(n)\",\n        \"space\": \"O(1)\"\n      },\n      \"explanation\": \"The algorithm iterates through the price array once, accumulating the difference whenever the price on a given day is higher than the previous day. This greedy approach captures every upward price movement, effectively calculating the maximum profit possible from multiple transactions.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "maxProfit",
+            "params": "prices: int[]",
+            "returnType": "int",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Greedy",
+            "complexity": {
+              "time": "O(n)",
+              "space": "O(1)"
+            },
+            "explanation": "The algorithm iterates through the price array once, accumulating the difference whenever the price on a given day is higher than the previous day. This greedy approach captures every upward price movement, effectively calculating the maximum profit possible from multiple transactions."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc-01",
+      "title": "Merge Sort",
+      "language": "python",
+      "expectedPattern": "Divide & Conquer",
+      "acceptablePatterns": [
+        "Sorting",
+        "Recursion"
+      ],
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"mergeSort\",\n      \"params\": \"arr: list[int]\",\n      \"returnType\": \"list[int]\",\n      \"isRecursive\": true,\n      \"role\": \"main\",\n      \"pattern\": \"Divide & Conquer\",\n      \"complexity\": {\n        \"time\": \"O(n log n)\",\n        \"space\": \"O(n)\"\n      },\n      \"explanation\": \"This function recursively splits the array into halves until individual elements are reached. It then merges the sorted halves back together by comparing elements to produce a single sorted list.\",\n      \"exampleTrace\": [\n        {\n          \"call\": \"mergeSort([3, 1, 2])\"\n        },\n        {\n          \"call\": \"mergeSort([3])\"\n        },\n        {\n          \"call\": \"mergeSort([1, 2])\"\n        }\n      ]\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "mergeSort",
+            "params": "arr: list[int]",
+            "returnType": "list[int]",
+            "isRecursive": true,
+            "role": "main",
+            "pattern": "Divide & Conquer",
+            "complexity": {
+              "time": "O(n log n)",
+              "space": "O(n)"
+            },
+            "explanation": "This function recursively splits the array into halves until individual elements are reached. It then merges the sorted halves back together by comparing elements to produce a single sorted list.",
+            "exampleTrace": [
+              {
+                "call": "mergeSort([3, 1, 2])"
+              },
+              {
+                "call": "mergeSort([3])"
+              },
+              {
+                "call": "mergeSort([1, 2])"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dc-02",
+      "title": "Maximum Subarray (Divide and Conquer)",
+      "language": "typescript",
+      "expectedPattern": "Divide & Conquer",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"maxSubArrayDC\",\n      \"params\": \"nums: number[]\",\n      \"returnType\": \"number\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Divide & Conquer\",\n      \"complexity\": {\n        \"time\": \"O(n log n)\",\n        \"space\": \"O(log n)\"\n      },\n      \"explanation\": \"This wrapper function initializes the recursive divide and conquer process by passing the full array bounds to the helper function. It returns the maximum subarray sum found by comparing the results of the left half, right half, and the cross-midpoint sum.\"\n    },\n    {\n      \"name\": \"helper\",\n      \"params\": \"l: number, r: number\",\n      \"returnType\": \"number\",\n      \"isRecursive\": true,\n      \"role\": \"helper\",\n      \"pattern\": \"Divide & Conquer\",\n      \"complexity\": {\n        \"time\": \"O(n log n)\",\n        \"space\": \"O(log n)\"\n      },\n      \"explanation\": \"The helper recursively splits the array into two halves until reaching a single element base case. It then calculates the maximum subarray sum crossing the midpoint and returns the maximum of the left, right, and crossing sums.\",\n      \"exampleTrace\": [\n        {\n          \"call\": \"helper(0, 3)\"\n        },\n        {\n          \"call\": \"helper(0, 1)\"\n        },\n        {\n          \"call\": \"helper(0, 0)\"\n        }\n      ]\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "maxSubArrayDC",
+            "params": "nums: number[]",
+            "returnType": "number",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Divide & Conquer",
+            "complexity": {
+              "time": "O(n log n)",
+              "space": "O(log n)"
+            },
+            "explanation": "This wrapper function initializes the recursive divide and conquer process by passing the full array bounds to the helper function. It returns the maximum subarray sum found by comparing the results of the left half, right half, and the cross-midpoint sum."
+          },
+          {
+            "name": "helper",
+            "params": "l: number, r: number",
+            "returnType": "number",
+            "isRecursive": true,
+            "role": "helper",
+            "pattern": "Divide & Conquer",
+            "complexity": {
+              "time": "O(n log n)",
+              "space": "O(log n)"
+            },
+            "explanation": "The helper recursively splits the array into two halves until reaching a single element base case. It then calculates the maximum subarray sum crossing the midpoint and returns the maximum of the left, right, and crossing sums.",
+            "exampleTrace": [
+              {
+                "call": "helper(0, 3)"
+              },
+              {
+                "call": "helper(0, 1)"
+              },
+              {
+                "call": "helper(0, 0)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hm-01",
+      "title": "Two Sum",
+      "language": "python",
+      "expectedPattern": "Hash Map/Set",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"twoSum\",\n      \"params\": \"nums: list[int], target: int\",\n      \"returnType\": \"list[int]\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Hash Map/Set\",\n      \"complexity\": {\n        \"time\": \"O(n)\",\n        \"space\": \"O(n)\"\n      },\n      \"explanation\": \"This function uses a hash map to store the values of the list as keys and their indices as values. It iterates through the list once, checking if the complement needed to reach the target already exists in the map, ensuring an efficient linear-time search.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "twoSum",
+            "params": "nums: list[int], target: int",
+            "returnType": "list[int]",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Hash Map/Set",
+            "complexity": {
+              "time": "O(n)",
+              "space": "O(n)"
+            },
+            "explanation": "This function uses a hash map to store the values of the list as keys and their indices as values. It iterates through the list once, checking if the complement needed to reach the target already exists in the map, ensuring an efficient linear-time search."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hm-02",
+      "title": "Contains Duplicate",
+      "language": "javascript",
+      "expectedPattern": "Hash Map/Set",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"containsDuplicate\",\n      \"params\": \"nums: Array<number>\",\n      \"returnType\": \"boolean\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Hash Map/Set\",\n      \"complexity\": {\n        \"time\": \"O(n)\",\n        \"space\": \"O(n)\"\n      },\n      \"explanation\": \"The function iterates through the input array and uses a Set to keep track of elements encountered so far. If an element already exists in the Set, it means a duplicate has been found, and the function returns true.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "containsDuplicate",
+            "params": "nums: Array<number>",
+            "returnType": "boolean",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Hash Map/Set",
+            "complexity": {
+              "time": "O(n)",
+              "space": "O(n)"
+            },
+            "explanation": "The function iterates through the input array and uses a Set to keep track of elements encountered so far. If an element already exists in the Set, it means a duplicate has been found, and the function returns true."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hm-03",
+      "title": "Group Anagrams",
+      "language": "python",
+      "expectedPattern": "Hash Map/Set",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"groupAnagrams\",\n      \"params\": \"strs: list[str]\",\n      \"returnType\": \"list[list[str]]\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Hash Map/Set\",\n      \"complexity\": {\n        \"time\": \"O(n * k log k)\",\n        \"space\": \"O(n * k)\"\n      },\n      \"explanation\": \"The function iterates through the input list and creates a canonical representation of each string by sorting its characters. This sorted string acts as a key in a dictionary, grouping original strings that are anagrams together.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "groupAnagrams",
+            "params": "strs: list[str]",
+            "returnType": "list[list[str]]",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Hash Map/Set",
+            "complexity": {
+              "time": "O(n * k log k)",
+              "space": "O(n * k)"
+            },
+            "explanation": "The function iterates through the input list and creates a canonical representation of each string by sorting its characters. This sorted string acts as a key in a dictionary, grouping original strings that are anagrams together."
+          }
+        ]
+      }
+    },
+    {
+      "id": "uf-01",
+      "title": "Number of Provinces (Union Find)",
+      "language": "python",
+      "expectedPattern": "Union Find",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"findCircleNum\",\n      \"params\": \"isConnected: list[list[int]]\",\n      \"returnType\": \"int\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Union Find\",\n      \"complexity\": {\n        \"time\": \"O(n^2 * alpha(n))\",\n        \"space\": \"O(n)\"\n      },\n      \"explanation\": \"This function calculates the number of connected components in a graph represented by an adjacency matrix. It uses the Union-Find data structure with path halving to merge sets and decrement the component count whenever two previously disconnected nodes are joined.\"\n    },\n    {\n      \"name\": \"find\",\n      \"params\": \"x: int\",\n      \"returnType\": \"int\",\n      \"isRecursive\": false,\n      \"role\": \"helper\",\n      \"pattern\": \"Union Find\",\n      \"complexity\": {\n        \"time\": \"O(alpha(n))\",\n        \"space\": \"O(1)\"\n      },\n      \"explanation\": \"This helper function implements the Find operation for the Union-Find structure using path halving. It iteratively traverses the parent pointers to find the root representative of the set containing x.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "findCircleNum",
+            "params": "isConnected: list[list[int]]",
+            "returnType": "int",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Union Find",
+            "complexity": {
+              "time": "O(n^2 * alpha(n))",
+              "space": "O(n)"
+            },
+            "explanation": "This function calculates the number of connected components in a graph represented by an adjacency matrix. It uses the Union-Find data structure with path halving to merge sets and decrement the component count whenever two previously disconnected nodes are joined."
+          },
+          {
+            "name": "find",
+            "params": "x: int",
+            "returnType": "int",
+            "isRecursive": false,
+            "role": "helper",
+            "pattern": "Union Find",
+            "complexity": {
+              "time": "O(alpha(n))",
+              "space": "O(1)"
+            },
+            "explanation": "This helper function implements the Find operation for the Union-Find structure using path halving. It iteratively traverses the parent pointers to find the root representative of the set containing x."
+          }
+        ]
+      }
+    },
+    {
+      "id": "uf-02",
+      "title": "Redundant Connection",
+      "language": "java",
+      "expectedPattern": "Union Find",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"findRedundantConnection\",\n      \"params\": \"edges: int[][]\",\n      \"returnType\": \"int[]\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Union Find\",\n      \"complexity\": {\n        \"time\": \"O(N * α(N))\",\n        \"space\": \"O(N)\"\n      },\n      \"explanation\": \"The function processes edges one by one using a Disjoint Set Union (DSU) structure to track connectivity. If an edge connects two nodes already in the same component, it identifies that edge as redundant and returns it.\",\n      \"exampleTrace\": []\n    },\n    {\n      \"name\": \"find\",\n      \"params\": \"p: int[], x: int\",\n      \"returnType\": \"int\",\n      \"isRecursive\": true,\n      \"role\": \"helper\",\n      \"pattern\": \"Union Find\",\n      \"complexity\": {\n        \"time\": \"O(α(N))\",\n        \"space\": \"O(α(N))\"\n      },\n      \"explanation\": \"This helper function uses path compression to find the root representative of a node in the DSU. It recursively updates the parent pointers along the path to ensure subsequent lookups are nearly constant time.\",\n      \"exampleTrace\": [\n        {\n          \"call\": \"find([0, 1, 2], 1)\"\n        },\n        {\n          \"call\": \"find([0, 1, 2], 2)\"\n        }\n      ]\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "findRedundantConnection",
+            "params": "edges: int[][]",
+            "returnType": "int[]",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Union Find",
+            "complexity": {
+              "time": "O(N * α(N))",
+              "space": "O(N)"
+            },
+            "explanation": "The function processes edges one by one using a Disjoint Set Union (DSU) structure to track connectivity. If an edge connects two nodes already in the same component, it identifies that edge as redundant and returns it.",
+            "exampleTrace": []
+          },
+          {
+            "name": "find",
+            "params": "p: int[], x: int",
+            "returnType": "int",
+            "isRecursive": true,
+            "role": "helper",
+            "pattern": "Union Find",
+            "complexity": {
+              "time": "O(α(N))",
+              "space": "O(α(N))"
+            },
+            "explanation": "This helper function uses path compression to find the root representative of a node in the DSU. It recursively updates the parent pointers along the path to ensure subsequent lookups are nearly constant time.",
+            "exampleTrace": [
+              {
+                "call": "find([0, 1, 2], 1)"
+              },
+              {
+                "call": "find([0, 1, 2], 2)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rec-01",
+      "title": "Factorial",
+      "language": "python",
+      "expectedPattern": "Recursion",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"factorial\",\n      \"params\": \"n: int\",\n      \"returnType\": \"int\",\n      \"isRecursive\": true,\n      \"role\": \"main\",\n      \"pattern\": \"Recursion\",\n      \"complexity\": {\n        \"time\": \"O(n)\",\n        \"space\": \"O(n)\"\n      },\n      \"explanation\": \"The function calculates the factorial of a number n by multiplying it with the factorial of n-1. It uses a base case of n <= 1 to terminate the recursion.\",\n      \"exampleTrace\": [\n        {\n          \"call\": \"factorial(3)\"\n        },\n        {\n          \"call\": \"factorial(2)\"\n        },\n        {\n          \"call\": \"factorial(1)\"\n        }\n      ]\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "factorial",
+            "params": "n: int",
+            "returnType": "int",
+            "isRecursive": true,
+            "role": "main",
+            "pattern": "Recursion",
+            "complexity": {
+              "time": "O(n)",
+              "space": "O(n)"
+            },
+            "explanation": "The function calculates the factorial of a number n by multiplying it with the factorial of n-1. It uses a base case of n <= 1 to terminate the recursion.",
+            "exampleTrace": [
+              {
+                "call": "factorial(3)"
+              },
+              {
+                "call": "factorial(2)"
+              },
+              {
+                "call": "factorial(1)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rec-02",
+      "title": "Power of Two (Recursive)",
+      "language": "typescript",
+      "expectedPattern": "Recursion",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"isPowerOfTwo\",\n      \"params\": \"n: number\",\n      \"returnType\": \"boolean\",\n      \"isRecursive\": true,\n      \"role\": \"main\",\n      \"pattern\": \"Recursion\",\n      \"complexity\": {\n        \"time\": \"O(log n)\",\n        \"space\": \"O(log n)\"\n      },\n      \"explanation\": \"The function checks if a number is a power of two by recursively dividing it by two. It returns false for non-positive numbers or odd numbers, and base case true when the value reaches 1.\",\n      \"exampleTrace\": [\n        {\n          \"call\": \"isPowerOfTwo(8)\"\n        },\n        {\n          \"call\": \"isPowerOfTwo(4)\"\n        },\n        {\n          \"call\": \"isPowerOfTwo(2)\"\n        }\n      ]\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "isPowerOfTwo",
+            "params": "n: number",
+            "returnType": "boolean",
+            "isRecursive": true,
+            "role": "main",
+            "pattern": "Recursion",
+            "complexity": {
+              "time": "O(log n)",
+              "space": "O(log n)"
+            },
+            "explanation": "The function checks if a number is a power of two by recursively dividing it by two. It returns false for non-positive numbers or odd numbers, and base case true when the value reaches 1.",
+            "exampleTrace": [
+              {
+                "call": "isPowerOfTwo(8)"
+              },
+              {
+                "call": "isPowerOfTwo(4)"
+              },
+              {
+                "call": "isPowerOfTwo(2)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "srt-01",
+      "title": "Merge Intervals",
+      "language": "python",
+      "expectedPattern": "Sorting",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"merge\",\n      \"params\": \"intervals: list[list[int]]\",\n      \"returnType\": \"list[list[int]]\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Sorting\",\n      \"complexity\": {\n        \"time\": \"O(n log n)\",\n        \"space\": \"O(n)\"\n      },\n      \"explanation\": \"The function first sorts the intervals by their starting times to ensure that overlapping intervals are adjacent. It then iterates through the sorted list, either appending a new interval if there is no overlap or merging the current interval with the last one in the results list if they overlap.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "merge",
+            "params": "intervals: list[list[int]]",
+            "returnType": "list[list[int]]",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Sorting",
+            "complexity": {
+              "time": "O(n log n)",
+              "space": "O(n)"
+            },
+            "explanation": "The function first sorts the intervals by their starting times to ensure that overlapping intervals are adjacent. It then iterates through the sorted list, either appending a new interval if there is no overlap or merging the current interval with the last one in the results list if they overlap."
+          }
+        ]
+      }
+    },
+    {
+      "id": "srt-02",
+      "title": "Valid Anagram via Sorting",
+      "language": "javascript",
+      "expectedPattern": "Sorting",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"isAnagram\",\n      \"params\": \"s: string, t: string\",\n      \"returnType\": \"boolean\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Sorting\",\n      \"complexity\": {\n        \"time\": \"O(n log n)\",\n        \"space\": \"O(n)\"\n      },\n      \"explanation\": \"The function first checks if the strings have the same length. It then sorts the characters of both strings alphabetically and compares the resulting strings to determine if they are anagrams.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "isAnagram",
+            "params": "s: string, t: string",
+            "returnType": "boolean",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Sorting",
+            "complexity": {
+              "time": "O(n log n)",
+              "space": "O(n)"
+            },
+            "explanation": "The function first checks if the strings have the same length. It then sorts the characters of both strings alphabetically and compares the resulting strings to determine if they are anagrams."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bf-01",
+      "title": "Two Sum Brute Force",
+      "language": "python",
+      "expectedPattern": "Brute Force",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"twoSumBrute\",\n      \"params\": \"nums: list[int], target: int\",\n      \"returnType\": \"list[int]\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Brute Force\",\n      \"complexity\": {\n        \"time\": \"O(n^2)\",\n        \"space\": \"O(1)\"\n      },\n      \"explanation\": \"This function iterates through all possible pairs of indices in the input list using a nested loop. It checks if the sum of elements at these indices equals the target and returns the first pair found.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "twoSumBrute",
+            "params": "nums: list[int], target: int",
+            "returnType": "list[int]",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Brute Force",
+            "complexity": {
+              "time": "O(n^2)",
+              "space": "O(1)"
+            },
+            "explanation": "This function iterates through all possible pairs of indices in the input list using a nested loop. It checks if the sum of elements at these indices equals the target and returns the first pair found."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bf-02",
+      "title": "Count Pairs Whose Sum is Less Than Target",
+      "language": "java",
+      "expectedPattern": "Brute Force",
+      "modelUsed": "gemini-3.1-flash-lite",
+      "rawText": "{\n  \"functions\": [\n    {\n      \"name\": \"countPairs\",\n      \"params\": \"nums: int[], target: int\",\n      \"returnType\": \"int\",\n      \"isRecursive\": false,\n      \"role\": \"main\",\n      \"pattern\": \"Brute Force\",\n      \"complexity\": {\n        \"time\": \"O(n^2)\",\n        \"space\": \"O(1)\"\n      },\n      \"explanation\": \"The function iterates through all possible unique pairs (i, j) in the array using nested loops. It increments a counter whenever the sum of the elements at these indices is strictly less than the target value.\"\n    }\n  ]\n}",
+      "rawJson": {
+        "functions": [
+          {
+            "name": "countPairs",
+            "params": "nums: int[], target: int",
+            "returnType": "int",
+            "isRecursive": false,
+            "role": "main",
+            "pattern": "Brute Force",
+            "complexity": {
+              "time": "O(n^2)",
+              "space": "O(1)"
+            },
+            "explanation": "The function iterates through all possible unique pairs (i, j) in the array using nested loops. It increments a counter whenever the sum of the elements at these indices is strictly less than the target value."
+          }
+        ]
+      }
+    }
+  ]
+}

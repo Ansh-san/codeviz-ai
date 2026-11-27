@@ -230,7 +230,7 @@ export function parseJavaScript(
 
   const parser = new Parser();
   parser.setLanguage(grammar === 'tsx' ? TSXLanguage : TSLanguage);
-  const tree = parser.parse(code);
+  const tree = parser.parse(code, undefined, { bufferSize: 1024 * 1024 });
 
   const nodes: GraphNode[] = [];
   const edges: GraphEdge[] = [];

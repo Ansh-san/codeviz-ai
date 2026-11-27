@@ -48,7 +48,7 @@ import http from 'http';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import tar from 'tar';
+import * as tar from 'tar';
 import { LRUCache } from 'lru-cache';
 import { parsePython } from '../parsers/pythonParser';
 import { parseJava } from '../parsers/javaParser';
@@ -85,7 +85,7 @@ function makeGitHubHeaders(acceptBinary = false): Record<string, string> {
   return {
     'User-Agent': 'codeviz-ai/1.0',
     'Accept': acceptBinary
-      ? 'application/octet-stream'
+      ? 'application/vnd.github+json'
       : 'application/vnd.github.v3+json',
     ...(token ? { 'Authorization': `Bearer ${token}` } : {})
   };
@@ -145,11 +145,19 @@ function githubGetTarball(
   apiCallCounter.count++;
 
   return new Promise((resolve, reject) => {
+    let settled = false;
+    const finish = (err?: Error): void => {
+      if (settled) return;
+      settled = true;
+      if (err) reject(err);
+      else resolve();
+    };
+
     const initialUrl = `https://api.github.com/repos/${owner}/${repo}/tarball/${ref}`;
 
     function fetchUrl(url: string, redirectsLeft: number): void {
       if (redirectsLeft <= 0) {
-        return reject(new Error('Too many redirects fetching tarball'));
+        return finish(new Error('Too many redirects fetching tarball'));
       }
 
       const parsed = new URL(url);
@@ -172,7 +180,7 @@ function githubGetTarball(
         if (status === 301 || status === 302 || status === 307 || status === 308) {
           const location = res.headers.location;
           if (!location) {
-            return reject(new Error('Redirect with no Location header'));
+            return finish(new Error('Redirect with no Location header'));
           }
           // Consume the redirect response body to free the socket
           res.resume();
@@ -183,20 +191,35 @@ function githubGetTarball(
         }
 
         if (status !== 200) {
-          return reject(new Error(`Tarball download failed with HTTP ${status}`));
+          return finish(new Error(`Tarball download failed with HTTP ${status}`));
         }
 
         // Stream gzip tarball directly into tar extractor
         const extractor = tar.x({ cwd: destDir, strip: 1 });
-        extractor.on('error', reject);
-        extractor.on('finish', resolve);
+        extractor.on('error', err => finish(err instanceof Error ? err : new Error(String(err))));
+        extractor.on('finish', () => finish());
 
-        res.on('error', reject);
+        let bytes = 0;
+        res.on('data', (c: Buffer) => {
+          bytes += c.length;
+          if (bytes > 25 * 1024 * 1024) {
+            const capErr = new Error('Repository archive exceeds 25 MB');
+            res.unpipe(extractor as unknown as NodeJS.WritableStream);
+            (extractor as unknown as { destroy?: () => void }).destroy?.();
+            req.destroy();
+            finish(capErr);
+          }
+        });
+
+        res.on('error', err => finish(err instanceof Error ? err : new Error(String(err))));
         res.pipe(extractor as unknown as NodeJS.WritableStream);
       });
 
-      req.on('error', reject);
-      req.setTimeout(60000, () => { req.destroy(); reject(new Error('Tarball download timeout (60s)')); });
+      req.on('error', err => finish(err instanceof Error ? err : new Error(String(err))));
+      req.setTimeout(60000, () => {
+        req.destroy();
+        finish(new Error('Tarball download timeout (60s)'));
+      });
       req.end();
     }
 
@@ -233,9 +256,20 @@ async function walkDir(dir: string, base: string, results: DiskFile[]): Promise<
   }
 }
 
+export const SAFE_NAME = /^(?!\.{1,2}$)[A-Za-z0-9_.-]{1,100}$/;
+export const SAFE_REF  = /^(?!.*\.\.)[A-Za-z0-9_./-]{1,200}$/;
+
+export function isValidRepoInput(owner?: string, repo?: string, branch?: string): boolean {
+  return (
+    SAFE_NAME.test(owner ?? '') &&
+    SAFE_NAME.test(repo ?? '') &&
+    (!branch || SAFE_REF.test(branch))
+  );
+}
+
 // ── URL parser ────────────────────────────────────────────────────────────────
 
-function parseRepoUrl(repoUrl: string): { owner: string; repo: string; branch: string | null } {
+export function parseRepoUrl(repoUrl: string): { owner: string; repo: string; branch: string | null } {
   const match = repoUrl.match(
     /github\.com\/([^/]+)\/([^/]+?)(?:\.git)?(?:\/tree\/([^/]+))?(?:\/|$)/
   );
@@ -280,6 +314,10 @@ router.post('/', async (req: Request<object, object, AnalyzeRepoBody>, res: Resp
       return res.status(400).json({
         error: 'Provide either { repoUrl } or { owner, repo, branch }'
       });
+    }
+
+    if (!isValidRepoInput(owner, repo, branch)) {
+      return res.status(400).json({ error: 'Invalid owner, repo or branch' });
     }
 
     console.log(`[AnalyzeRepo] ${owner}/${repo} branch=${branch || 'default'}`);

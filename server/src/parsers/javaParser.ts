@@ -106,7 +106,7 @@ export function parseJava(code: string): ParseResult {
 
   const parser = new Parser();
   parser.setLanguage(JavaLanguage);
-  const tree = parser.parse(code);
+  const tree = parser.parse(code, undefined, { bufferSize: 1024 * 1024 });
 
   const nodes: GraphNode[] = [];
   const edges: GraphEdge[] = [];

@@ -7,7 +7,10 @@
     "dev": "tsx watch src/index.ts",
     "start": "tsx src/index.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "benchmark": "tsx scripts/benchmarkParse.ts",
+    "eval": "tsx eval/runEval.ts",
+    "eval:live": "tsx eval/runEval.ts --live"
   },
   "keywords": [],
   "author": "",

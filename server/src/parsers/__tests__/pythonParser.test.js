@@ -343,3 +343,13 @@ def main(data):
   });
 });
 
+// ── 10. Large input (>100 KB) regression test ─────────────────────────────────
+
+describe('large inputs', () => {
+  it('parses a >100KB file without throwing', () => {
+    const src = Array.from({ length: 6000 }, (_, i) => `def f${i}(x):\n    return x + ${i}\n`).join('\n');
+    expect(src.length).toBeGreaterThan(100_000);
+    expect(parsePython(src).nodes.length).toBeGreaterThan(5000);
+  });
+});
+

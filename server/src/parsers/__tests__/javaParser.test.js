@@ -229,3 +229,17 @@ public class Registry {
     expect(getScores.data.params).toContain('names');
   });
 });
+
+// ── Large input (>100 KB) regression test ─────────────────────────────────────
+
+describe('large inputs', () => {
+  it('parses a >100KB Java file without throwing', () => {
+    const methods = Array.from(
+      { length: 2500 },
+      (_, i) => `    public int m${i}(int x) { return x + ${i}; }`
+    ).join('\n');
+    const src = `public class BigClass {\n${methods}\n}\n`;
+    expect(src.length).toBeGreaterThan(100_000);
+    expect(parseJava(src).nodes.length).toBeGreaterThan(2000);
+  });
+});

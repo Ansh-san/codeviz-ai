@@ -15,6 +15,7 @@ export default function AIPanel({
   loading,
   error,
   isMock,
+  mockWarning,
   analysisMode,
   onModeChange,
   allNodes = [],
@@ -257,7 +258,7 @@ export default function AIPanel({
                 {isMock && (
                   <div className="ai-panel__mock-warning">
                     <AlertTriangle size={12} />
-                    <span>Mock — add <code>GEMINI_API_KEY</code> for real AI</span>
+                    <span>{mockWarning || 'Mock analysis — Gemini AI unavailable or GEMINI_API_KEY not configured.'}</span>
                   </div>
                 )}
                 <div className="ai-panel__markdown">

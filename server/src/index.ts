@@ -13,6 +13,9 @@ import analyzeSimpleRouter from './routes/analyzeSimple';
 const app = express();
 const PORT = process.env.PORT || 3001;
 
+// Trust Render / reverse proxy so express-rate-limit keys by real client IP
+app.set('trust proxy', 1);
+
 // ── CORS ──────────────────────────────────────────────────────────────────────
 // Origins are configurable via CORS_ORIGINS env var (comma-separated list).
 // Falls back to localhost defaults for local development.
@@ -49,7 +52,7 @@ const apiLimiter = rateLimit({
 });
 
 // ── Routes ────────────────────────────────────────────────────────────────────
-app.use('/api/parse', parseRouter);
+app.use('/api/parse', apiLimiter, parseRouter);
 app.use('/api/analyze', apiLimiter, analyzeRouter);
 app.use('/api/analyze-simple', apiLimiter, analyzeSimpleRouter);
 app.use('/api/analyze-repo', apiLimiter, analyzeRepoRouter);

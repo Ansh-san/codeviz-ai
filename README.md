@@ -1,12 +1,17 @@
 # CodeViz AI
 
+[![CI](https://github.com/Ansh-san/codeviz-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Ansh-san/codeviz-ai/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://codeviz-ai.netlify.app/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
 **An interactive AST visualizer with Gemini-powered code analysis and GitHub repo exploration.**
 
-Paste Python or Java code (or point it at a public GitHub repo) and CodeViz AI parses it with a real tree-sitter AST, renders the class/function graph in an interactive ReactFlow canvas, and lets you click any node to get a Gemini AI explanation — either a deep technical breakdown or a plain-English analogy.
+Paste Python, Java, JavaScript, or TypeScript code (or point it at a public GitHub repo) and CodeViz AI parses it with a real tree-sitter AST, renders the class/function graph in an interactive ReactFlow canvas, and lets you click any node to get a Gemini AI explanation — either a deep technical breakdown, a plain-English analogy, or **Simple Mode** DSA pattern classification for learners.
+
+> **Note:** CodeViz AI is an independent open-source project (not affiliated with CodeViz YC S24), built around tree-sitter AST parsing and a learner-focused DSA-pattern Simple Mode.
 
 🔗 **[Live Demo](https://codeviz-ai.netlify.app/)**
 
----
 ---
 
 ## Screenshots
@@ -29,7 +34,6 @@ Paste Python or Java code (or point it at a public GitHub repo) and CodeViz AI p
 |------------|------------|
 | ![Codebase Mode JS](./images/screenshot-codebase-JS.png) | ![Codebase Mode TS](./images/screenshot-codebase-ts.png) |
 
-
 ---
 
 ## Architecture
@@ -42,13 +46,15 @@ graph TD
         CE[CodeEditor]
         RI[RepoInput]
         CV[CanvasView]
+        SM[SimpleModeView]
         AI[AIPanel]
     end
 
     subgraph Server["server/ — Express + TypeScript"]
         Parse["POST /api/parse\ntree-sitter parsers"]
         Analyze["POST /api/analyze\nGemini 3.6 Flash"]
-        AnalyzeRepo["POST /api/analyze-repo\nGitHub API + LRU cache"]
+        AnalyzeSimple["POST /api/analyze-simple\nDSA taxonomy + AST loop depth"]
+        AnalyzeRepo["POST /api/analyze-repo\nTarball stream + SHA LRU cache"]
         PY[pythonParser.ts]
         JA[javaParser.ts]
         JS[javascriptParser.ts]
@@ -60,6 +66,7 @@ graph TD
     Browser --> CE
     Browser --> RI
     CE -->|POST code + language| Parse
+    CE -->|Simple Mode| AnalyzeSimple
     RI -->|POST repoUrl| AnalyzeRepo
     Parse --> PY
     Parse --> JA
@@ -68,13 +75,16 @@ graph TD
     JA -->|ParseResult| Parse
     JS -->|ParseResult| Parse
     Parse -->|nodes + edges| CV
-    AnalyzeRepo --> GH
-    GH -->|file tree + content| AnalyzeRepo
+    AnalyzeSimple --> Gemini
+    AnalyzeSimple -->|validated JSON + loopNestingDepth| SM
+    AnalyzeRepo -->|2 meta calls + 1 tarball| GH
+    GH -->|streamed .tar.gz| AnalyzeRepo
     AnalyzeRepo --> PY
     AnalyzeRepo --> JA
     AnalyzeRepo --> JS
     AnalyzeRepo -->|nodes + edges| CV
     CV -->|node click| AI
+    SM -->|card click| AI
     AI -->|POST code + mode| Analyze
     Analyze --> Gemini
     Gemini -->|markdown analysis| AI
@@ -119,11 +129,11 @@ Open **http://localhost:5173** in your browser.
 | Variable | Required | Default | Description |
 |---|---|---|---|
 | `GEMINI_API_KEY` | ✅ | — | Google Gemini API key |
-| `GITHUB_TOKEN` | ☑️ | — | GitHub PAT. Optional for public repos — analysis now makes only 3 GitHub calls total (2 metadata + 1 tarball) regardless of repo size. Only required for private repos or very high anonymous request volume (>60 req/hr). |
+| `GITHUB_TOKEN` | ☑️ | — | GitHub PAT. Optional for public repos — analysis makes only 3 GitHub calls total (2 metadata + 1 tarball) regardless of repo size. Only required for private repos or very high anonymous request volume (>60 API req/hr). |
 | `PORT` | ☑️ | `3001` | HTTP port |
 | `CORS_ORIGINS` | ☑️ | `http://localhost:5173` | Comma-separated list of allowed frontend origins. Set this for deployment. |
 | `RATE_LIMIT_WINDOW_MS` | ☑️ | `900000` (15 min) | Rate limit window in milliseconds |
-| `RATE_LIMIT_MAX` | ☑️ | `20` | Max requests per window per IP (applies to `/api/analyze` and `/api/analyze-repo`) |
+| `RATE_LIMIT_MAX` | ☑️ | `20` | Max requests per window per IP (applies to `/api/parse`, `/api/analyze`, `/api/analyze-simple`, and `/api/analyze-repo`) |
 | `GEMINI_MODEL` | ☑️ | `gemini-3.6-flash` | Primary Gemini model. **Do not use `gemini-2.0-flash`** — shut down June 1, 2026 (returns 404). |
 | `GEMINI_FALLBACK_MODEL` | ☑️ | `gemini-3.5-flash` | Fallback model used automatically if the primary call fails (quota / outage). |
 
@@ -147,11 +157,41 @@ Open **http://localhost:5173** in your browser.
 
 ---
 
+## Benchmarks & Evaluation
+
+Measured locally (`cd server && npm run benchmark` and `cd server && npm run eval`):
+
+### Tree-sitter Parse Speed (per 1,000 lines)
+
+| Language | Fixture Size | Median (ms / 1k lines) | p95 (ms / 1k lines) |
+|---|---|---|---|
+| Python | 883 lines (23.0 KB) | 79.93 ms | 88.29 ms |
+| Java | 1,004 lines (24.3 KB) | 65.79 ms | 82.07 ms |
+| JavaScript | 1,102 lines (21.4 KB) | 76.27 ms | 110.95 ms |
+| TypeScript | 1,102 lines (23.4 KB) | 74.48 ms | 96.65 ms |
+
+### Repository Analysis Latency (`Ansh-san/codeviz-ai`, 33 files / 238 nodes / 239 edges)
+
+- **Cold (uncached tarball stream + extraction + parse, 3 GitHub calls):** `4,622.1 ms`
+- **Warm (SHA-keyed LRU cache hit, n=10):** `90.7 ms` median, `104.9 ms` p95
+
+### Simple Mode DSA Pattern Evaluation (30 hand-labelled LeetCode solutions)
+
+Evaluated across 30 snippets covering all 14 active patterns in `VALID_PATTERNS` (Python, Java, JavaScript, TypeScript; recorded in `server/eval/recorded-responses.json` via `gemini-3.5-flash-lite` and `gemini-3.1-flash-lite`):
+
+| Metric | Result |
+|---|---|
+| Schema validity (`safeParseSimpleAnalysis`) | **30 / 30 (100.0%)** |
+| Strict pattern-label accuracy | **30 / 30 (100.0%)** |
+| Patterns covered | 14 / 14 active taxonomy labels (2–3 snippets each) |
+
+---
+
 ## Known Limitations
 
 - **Cross-file call resolution is best-effort**: The repo analysis finds import-matching by module path stem. It does not resolve dynamic dispatch, conditional imports, or monkey-patching.
-- **Rate limits**: Without `GITHUB_TOKEN`, repo analysis will exhaust GitHub's anonymous rate limit (60 req/hr) for repos with more than ~50 supported files.
-- **Repo size cap**: Analysis is capped at 300 files / 5 MB of source content. Repos above this threshold receive a 413 error with a clear message.
+- **GitHub API rate limits**: Uncached repo analysis makes 2 JSON metadata calls + 1 tarball download regardless of file count (~30 uncached repo analyses/hr without `GITHUB_TOKEN`, or 5,000 req/hr with a token).
+- **Repo & file size caps**: Analysis enforces a 25 MB compressed tarball download cap, 300 files / 5 MB total source cap (returns HTTP 413 above threshold), and a 1 MB per-file tree-sitter parse buffer.
 - **Single server deployment**: The LRU cache is in-process. In a multi-instance deployment the cache won't be shared across instances (acceptable for a demo; use Redis for production scale).
 
 ---
@@ -185,8 +225,6 @@ The app is structured to deploy as two separate services:
 | `client/` | Vercel / Netlify | Set `VITE_API_URL` to the server URL |
 | `server/` | Render / Railway / Fly.io | Set all env vars from the table above |
 
-> **TODO (manual)**: Set the GitHub repository's **Description** and **Topics** in Settings → General. Suggested topics: `react`, `typescript`, `tree-sitter`, `gemini-ai`, `ast-visualizer`, `reactflow`, `code-visualization`.
-
 ---
 
 ## Development Scripts
@@ -196,7 +234,9 @@ The app is structured to deploy as two separate services:
 cd server
 npm run dev          # tsx watch (hot reload)
 npm run typecheck    # tsc --noEmit
-npm test             # vitest run (36 tests)
+npm test             # vitest run (134 tests)
+npm run benchmark    # parser + repo latency benchmarks
+npm run eval         # replay recorded LLM pattern evaluation (use eval:live for live API)
 
 # Client
 cd client

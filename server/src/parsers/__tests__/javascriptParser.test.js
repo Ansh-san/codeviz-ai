@@ -411,3 +411,16 @@ function main(data) {
     expect(r.nodes.some((n) => n.data.isRecursive)).toBe(false);
   });
 });
+
+// ── 14. Large input (>100 KB) regression test ─────────────────────────────────
+
+describe('large inputs', () => {
+  it('parses a >100KB JavaScript file without throwing', () => {
+    const src = Array.from(
+      { length: 3000 },
+      (_, i) => `function f${i}(x) { return x + ${i}; }`
+    ).join('\n');
+    expect(src.length).toBeGreaterThan(100_000);
+    expect(parse(src).nodes.length).toBeGreaterThan(2500);
+  });
+});

@@ -97,7 +97,7 @@ router.post('/', async (req: Request<object, object, AnalyzeRequestBody>, res: R
       mock: true,
       mode: analysisMode,
       analysis: generateMockAnalysis(nodeLabel, nodeType, code ?? '', analysisMode),
-      warning: 'Gemini API error — showing mock analysis: ' + error.message
+      warning: 'Gemini API unavailable — showing mock analysis.'
     });
   }
 });

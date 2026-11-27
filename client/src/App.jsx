@@ -30,9 +30,9 @@ export default function App() {
   const [repoMeta, setRepoMeta] = useState(null);
 
   const { parse, loading: parseLoading, isWakingUp: parseWaking, error: parseError } = useParser();
-  const { analyze, loading: analyzeLoading, isWakingUp: analyzeWaking, error: analyzeError, analysis, isMock, clearAnalysis } = useAnalyzer();
+  const { analyze, loading: analyzeLoading, isWakingUp: analyzeWaking, error: analyzeError, analysis, isMock, mockWarning, clearAnalysis } = useAnalyzer();
   const { analyzeRepo, loading: repoLoading, isWakingUp: repoWaking, error: repoError, progress: repoProgress, clearResult: clearRepo } = useRepoAnalyzer();
-  const { analyze: analyzeSimple, loading: simpleLoading, isWakingUp: simpleWaking, error: simpleError, result: simpleResult, isMock: simpleMock, clearResult: clearSimple } = useSimpleAnalyzer();
+  const { analyze: analyzeSimple, loading: simpleLoading, isWakingUp: simpleWaking, error: simpleError, result: simpleResult, isMock: simpleMock, mockWarning: simpleMockWarning, clearResult: clearSimple } = useSimpleAnalyzer();
 
   // ── Pre-warm the server on page load ──────────────────────────────────────
   // Fire-and-forget GET /api/health so the Render free-tier service starts
@@ -282,6 +282,7 @@ export default function App() {
               error={simpleError}
               result={simpleResult}
               isMock={simpleMock}
+              mockWarning={simpleMockWarning}
               onNodeClick={handleNodeClick}
               language={language}
               sourceCode={code}
@@ -310,6 +311,7 @@ export default function App() {
             loading={analyzeLoading}
             error={analyzeError}
             isMock={isMock}
+            mockWarning={mockWarning}
             analysisMode={analysisMode}
             onModeChange={handleModeChange}
             allNodes={graphData?.nodes || []}

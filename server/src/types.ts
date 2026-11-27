@@ -11,6 +11,8 @@
 
 /** Fields shared by every node's `data` object. */
 export interface BaseNodeData {
+  /** Set by parsers when a function calls itself directly. */
+  isRecursive?: boolean;
   label: string;
   nodeType: 'class' | 'interface' | 'enum' | 'function' | 'method' | 'constructor' | 'import' | 'file';
   code?: string;
@@ -44,7 +46,6 @@ export interface FunctionNodeData extends BaseNodeData {
   containingClass?: string | null;
   /** Set when this function is nested inside another function (not a class method). */
   containingParent?: string | null;
-  isRecursive?: boolean;
   /**
    * Maximum loop-nesting depth computed statically from the AST.
    * 0 = no loops, 1 = single loop (roughly O(n)), 2 = nested loop, etc.
