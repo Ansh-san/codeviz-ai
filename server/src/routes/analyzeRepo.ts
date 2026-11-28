@@ -109,7 +109,10 @@ function githubGet<T = any>(urlPath: string, apiCallCounter: { count: number }):
           return reject(new Error(`GitHub API 404: ${urlPath}`));
         }
         if (res.statusCode === 403) {
-          return reject(new Error('GitHub API rate limit exceeded. Set GITHUB_TOKEN in server/.env for private repos or high-volume use.'));
+          if (res.headers['x-ratelimit-remaining'] === '0') {
+            return reject(new Error('GitHub API rate limit exceeded. Set GITHUB_TOKEN in server/.env for private repos or high-volume use.'));
+          }
+          return reject(new Error('GitHub API access forbidden (403)'));
         }
         if (res.statusCode !== 200) {
           return reject(new Error(`GitHub API error ${res.statusCode}: ${data.slice(0, 200)}`));

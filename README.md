@@ -190,7 +190,7 @@ Evaluated across 30 snippets covering all 14 active patterns in `VALID_PATTERNS`
 ## Known Limitations
 
 - **Cross-file call resolution is best-effort**: The repo analysis finds import-matching by module path stem. It does not resolve dynamic dispatch, conditional imports, or monkey-patching.
-- **GitHub API rate limits**: Uncached repo analysis makes 2 JSON metadata calls + 1 tarball download regardless of file count (~30 uncached repo analyses/hr without `GITHUB_TOKEN`, or 5,000 req/hr with a token).
+- **GitHub API rate limits**: Uncached repo analysis makes 2 JSON metadata calls + 1 tarball download regardless of file count (~20 uncached repo analyses/hr without `GITHUB_TOKEN` (3 GitHub calls each), or 5,000 req/hr with a token).
 - **Repo & file size caps**: Analysis enforces a 25 MB compressed tarball download cap, 300 files / 5 MB total source cap (returns HTTP 413 above threshold), and a 1 MB per-file tree-sitter parse buffer.
 - **Single server deployment**: The LRU cache is in-process. In a multi-instance deployment the cache won't be shared across instances (acceptable for a demo; use Redis for production scale).
 
