@@ -122,6 +122,35 @@ Open **http://localhost:5173** in your browser.
 
 ---
 
+## Run with Docker
+
+### Prerequisites
+
+- Docker & Docker Compose v2
+- `server/.env` configured from `server/.env.example` (`GEMINI_API_KEY` required; `GITHUB_TOKEN` optional)
+
+### Start Both Services
+
+```bash
+cp server/.env.example server/.env   # fill in GEMINI_API_KEY
+docker compose up --build
+```
+
+| Service | URL | Notes |
+|---|---|---|
+| Client (nginx) | `http://localhost:5173` | SPA served on container port `80`; built with `VITE_API_URL` |
+| Server (Express) | `http://localhost:3001` | Reads `server/.env`; health check at `/api/health` |
+
+To point the client at a non-local API URL during build:
+
+```bash
+VITE_API_URL=https://api.example.com/api docker compose up --build
+```
+
+Stop both containers with `docker compose down`.
+
+---
+
 ## Environment Variables
 
 ### Server (`server/.env`)

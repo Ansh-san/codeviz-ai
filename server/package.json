@@ -28,7 +28,8 @@
     "tree-sitter": "^0.21.1",
     "tree-sitter-java": "^0.23.5",
     "tree-sitter-python": "^0.21.0",
-    "tree-sitter-typescript": "^0.23.2"
+    "tree-sitter-typescript": "^0.23.2",
+    "tsx": "^4.20.3"
   },
   "allowScripts": {
     "tree-sitter@0.21.1": true,
@@ -44,7 +45,6 @@
     "@types/express": "^5.0.3",
     "@types/node": "^22.15.34",
     "@types/tar": "^6.1.13",
-    "tsx": "^4.20.3",
     "typescript": "^5.8.3",
     "vitest": "^4.1.10"
   }

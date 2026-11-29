@@ -60,3 +60,30 @@ jobs:
 
       - name: Run tests (vitest)
         run: npx vitest run
+
+  # ── Docker: build server & client images (no push) ────────────────────────
+  docker:
+    name: Docker — Build Images
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build server image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./server
+          push: false
+          load: false
+
+      - name: Build client image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./client
+          push: false
+          load: false
+          build-args: |
+            VITE_API_URL=http://localhost:3001/api
